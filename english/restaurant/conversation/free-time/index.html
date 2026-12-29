@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 6: Hobbies, interests and favorites.">
+<title>Conversation 6 · What Do You Like to Do?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convFreeTime", short:"Conversation 6 Free Time", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 6 of 7",
+ title:"Your free <span>time</span>",
+ sub:"Hobbies, interests and favorites. / Pasatiempos, intereses y favoritos.",
+ prevPage:{href:"/english/restaurant/conversation/family/#6", t:"Lesson 5 · Do You Have Any Brothers or Sisters?"},
+ nextPage:{href:"/english/restaurant/conversation/about-me/", t:"Lesson 7 · All About Me"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Me gusta · I like", html:`<ul><li>Con una cosa: <b>I like</b> music. <b>I like</b> soccer.</li><li>Con una actividad: <b>I like to</b> cook. o <b>I like</b> cook<b>ing</b>. Las dos están bien.</li></ul><p>En español decimos «me gusta la música». En inglés, sin «the»: I like music.</p><p>De menos a más: I <b>don't like</b> it, I <b>like</b> it, I <b>love</b> it.</p>`},
+ {h:"Play, go, do", html:`<ul><li><b>play</b>: deportes con pelota, juegos e instrumentos. <b>play</b> soccer, <b>play</b> the guitar</li><li><b>go</b>: actividades con -ing. <b>go</b> running, <b>go</b> dancing</li><li>Otros verbos: <b>watch</b> movies, <b>listen to</b> music, <b>read</b> books</li></ul>`},
+ {h:"¿Con qué frecuencia?", html:`<p><b>always</b> (siempre), <b>usually</b> (casi siempre), <b>sometimes</b> (a veces), <b>never</b> (nunca). Van antes del verbo: I <b>usually</b> play soccer on Mondays.</p>`}
+ ],
+ grammar:[
+ {h:"Hobbies · Pasatiempos", words:[
+  ["What do you like to do in your free time?","¿Qué te gusta hacer en tu tiempo libre?",""],
+  ["I like to cook.","Me gusta cocinar.",""],
+  ["I love dancing.","Me encanta bailar.",""],
+  ["What are your hobbies?","¿Cuáles son tus pasatiempos?",""],
+  ["Do you like sports?","¿Te gustan los deportes?",""],
+  ["Yes, I do. I play soccer.","Sí. Juego futbol.",""],
+  ["Not really.","La verdad, no mucho.",""]]},
+ {h:"Favorites · Favoritos", words:[
+  ["What kind of music do you like?","¿Qué tipo de música te gusta?",""],
+  ["I like rock and cumbia.","Me gustan el rock y la cumbia.",""],
+  ["What's your favorite food?","¿Cuál es tu comida favorita?",""],
+  ["My favorite food is black mole.","Mi comida favorita es el mole negro.",""],
+  ["Me too!","¡Yo también!",""],
+  ["What do you do on weekends?","¿Qué haces los fines de semana?",""]]}
+ ],
+ vocab:[
+ {h:"Hobbies · Pasatiempos", words:[
+  ["cooking","cocinar","I like cooking."],["reading","leer","I like reading at night."],["dancing","bailar","I love dancing."],["running","correr","I go running in the morning."],["playing soccer","jugar futbol","He likes playing soccer."],["playing the guitar","tocar la guitarra","She likes playing the guitar."],["watching movies","ver películas","We like watching movies."],["listening to music","escuchar música","I like listening to music."],["taking photos","tomar fotos","I love taking photos."],["traveling","viajar","They like traveling."],["hiking","caminar en la montaña","We go hiking on Sundays."],["drawing","dibujar","My son likes drawing."]]},
+ {h:"Interests · Intereses", words:[
+  ["sports","deportes","I like sports."],["music","música","I like all kinds of music."],["art","arte","Oaxaca is famous for its art."],["history","historia","I'm interested in history."],["animals","animales","My daughter loves animals."],["books","libros","I like old books."],["video games","videojuegos","He plays video games."],["I'm interested in…","Me interesa…","I'm interested in art."]]},
+ {h:"How often? · ¿Con qué frecuencia?", words:[
+  ["always","siempre","I always read at night."],["usually","casi siempre","I usually cook on Sundays."],["sometimes","a veces","Sometimes we go to the beach."],["never","nunca","I never watch TV."],["on weekends","los fines de semana","I play soccer on weekends."],["once a week","una vez a la semana","I go dancing once a week."],["on my day off","en mi día de descanso","I sleep on my day off!"]]}
+ ],
+ items:[
+ {t:"On My Day Off", roles:{w:{name:"Luis",es:"Mesero"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"Mañana es lunes y el restaurante cierra.",
+  lines:[["w","What do you like to do on your day off?","¿Qué te gusta hacer en tu día de descanso?"],
+         ["g","I like to go running, and I love cooking.","Me gusta salir a correr y me encanta cocinar."],
+         ["w","What do you like to cook?","¿Qué te gusta cocinar?"],
+         ["g","Food from the Isthmus. My mother teaches me. And you?","Comida del Istmo. Mi mamá me enseña. ¿Y tú?"],
+         ["w","I play soccer with my friends on Mondays.","Los lunes juego futbol con mis amigos."],
+         ["g","Are you a good player?","¿Eres buen jugador?"],
+         ["w","Not really, but I have fun!","La verdad, no mucho, ¡pero me divierto!"]]},
+ {t:"What Kind of Music Do You Like?", scene:"A una clienta le gusta la música del restaurante.",
+  lines:[["g","I love this song. What kind of music is it?","Me encanta esta canción. ¿Qué tipo de música es?"],
+         ["w","It's a bolero. Do you like it?","Es un bolero. ¿Le gusta?"],
+         ["g","Yes, very much! What kind of music do you like?","¡Sí, mucho! ¿Qué tipo de música le gusta a usted?"],
+         ["w","I like rock, and I play the guitar.","Me gusta el rock, y toco la guitarra."],
+         ["g","Do you play in a band?","¿Toca en una banda?"],
+         ["w","Yes, on weekends, with my cousins.","Sí, los fines de semana, con mis primos."]]},
+ {t:"What Are You Interested In?", scene:"Un cliente pide una recomendación para mañana.",
+  lines:[["g","We have a free day tomorrow. What should we do?","Mañana tenemos un día libre. ¿Qué nos recomienda hacer?"],
+         ["w","What are you interested in? Art? History? Nature?","¿Qué les interesa? ¿El arte? ¿La historia? ¿La naturaleza?"],
+         ["g","I like history, and my wife loves taking photos.","A mí me gusta la historia, y a mi esposa le encanta tomar fotos."],
+         ["w","Then you should visit Monte Albán in the morning.","Entonces deberían visitar Monte Albán en la mañana."],
+         ["g","Great idea. And in the afternoon?","Buena idea. ¿Y en la tarde?"],
+         ["w","Walk around Jalatlaco. The streets are full of color.","Caminen por Jalatlaco. Las calles están llenas de color."]]},
+ {t:"Listen: What Do They Like?", label:"Listen", tip:"Listen and choose. / Escucha y escoge.", doneMsg:"You can understand people's hobbies. / Ya entiendes los pasatiempos de la gente.", quiz:[
+  {q:"What does she like?", h:"¿Qué le gusta a ella?", say:"In my free time, I like reading and drawing.", opts:["Reading and running","Reading and drawing","Riding and dancing"], r:1},
+  {q:"When does he play soccer?", h:"¿Cuándo juega futbol?", say:"I play soccer on Thursday nights.", opts:["On Tuesday","On Thursday","On weekends"], r:1},
+  {q:"Does she like sports?", h:"¿A ella le gustan los deportes?", say:"Sports? Not really. I like music.", opts:["Yes, she does.","No, not really."], r:1},
+  {q:"What's his favorite food?", h:"¿Cuál es su comida favorita?", say:"I like tacos, but my favorite food is mole.", opts:["Tacos","Mole","Tamales"], r:1},
+  {q:"What does she do on Sundays?", h:"¿Qué hace ella los domingos?", say:"On Sundays, I usually go hiking with my brother.", opts:["She goes hiking.","She goes dancing.","She cooks."], r:0}]},
+ {t:"Check: Free Time", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["What do you like to do in your free time?","¿Qué te gusta hacer en tu tiempo libre?",["I'm a waiter.","I like to dance.","I'm fine, thanks."],1],
+  ["Me gusta la música.","¿Cómo se dice?",["I like music.","Me like the music.","I like the music of."],0],
+  ["I ___ the guitar.","Toco la guitarra.",["touch","play","go"],1],
+  ["I ___ running in the morning.","Salgo a correr en la mañana.",["go","play","do"],0],
+  ["I ___ watch TV. I don't like it.","Nunca veo la tele. No me gusta.",["always","usually","never"],2],
+  ["“I love cooking.” “___!”","—Me encanta cocinar. —¡Yo también!",["Me too","I too","Also me"],0],
+  {q:"I like ___ cook.", h:"Me gusta cocinar.", type:["to"]},
+  {q:"What's your ___ food? Mole!", h:"¿Cuál es tu comida favorita? ¡El mole!", type:["favorite","favourite"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>

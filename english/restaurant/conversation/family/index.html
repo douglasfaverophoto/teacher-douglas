@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 5: Brothers and sisters, married or single, children and ages.">
+<title>Conversation 5 · Do You Have Any Brothers or Sisters?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convFamily", short:"Conversation 5 Family", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 5 of 7",
+ title:"Your <span>family</span>",
+ sub:"Brothers and sisters, married or single, children and ages. / Hermanos, casado o soltero, hijos y edades.",
+ prevPage:{href:"/english/restaurant/conversation/work/#5", t:"Lesson 4 · What Do You Do?"},
+ nextPage:{href:"/english/restaurant/conversation/free-time/", t:"Lesson 6 · What Do You Like to Do?"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Do you have any…?", html:`<p>Para preguntar «¿tienes…?», usa <b>Do you have any…?</b> con el plural:</p><ul><li><b>Do you have any</b> brothers or sisters?</li><li><b>Do you have any</b> children?</li></ul><p>Respuestas: <b>Yes, I have two sisters.</b> / <b>No, I don't.</b></p>`},
+ {h:"Hermanos, hijos, padres", html:`<p>En español, el plural masculino incluye a todos. En inglés, no:</p><ul><li><b>brothers</b> son solo hombres. «Mis hermanos» (hombres y mujeres) = my <b>brothers and sisters</b>.</li><li>«Mis hijos» = my <b>children</b> o my <b>kids</b>.</li><li>«Mis papás» = my <b>parents</b>. <b>Relatives</b> son los parientes.</li></ul>`},
+ {h:"La edad: I am, no I have", html:`<p>En inglés no «tienes» años. Usas <b>to be</b>: <b>I'm</b> thirty years old. <b>She's</b> five.</p>`},
+ {h:"Preguntas personales", html:`<p>En clase o con compañeros, está bien preguntar <b>Are you married?</b> o <b>How old are you?</b> Con los clientes, mejor no: son preguntas muy personales. Espera a que ellos hablen de su familia.</p><p>Y si un cliente te pregunta a ti y no quieres contestar, sonríe y cambia de tema: <b>How is your dinner?</b></p>`}
+ ],
+ grammar:[
+ {h:"Brothers and sisters · Hermanos", words:[
+  ["Do you have any brothers or sisters?","¿Tienes hermanos?",""],
+  ["Yes, I have one brother and two sisters.","Sí, tengo un hermano y dos hermanas.",""],
+  ["No, I'm an only child.","No, soy hijo único / hija única.",""],
+  ["I'm the oldest.","Soy el mayor / la mayor.",""],
+  ["I'm the youngest.","Soy el menor / la menor.",""]]},
+ {h:"Married or single · Casado o soltero", words:[
+  ["Are you married?","¿Estás casado? / ¿Estás casada?",""],
+  ["Yes, I am.","Sí.",""],
+  ["No, I'm single.","No, soy soltero / soltera.",""],
+  ["I have a boyfriend. / I have a girlfriend.","Tengo novio. / Tengo novia.",""],
+  ["Do you have any children?","¿Tienes hijos?",""],
+  ["Yes, I have a son and a daughter.","Sí, tengo un hijo y una hija.",""],
+  ["How old are they?","¿Cuántos años tienen?",""],
+  ["He's seven and she's four.","Él tiene siete y ella tiene cuatro.",""]]}
+ ],
+ vocab:[
+ {h:"The family · La familia", words:[
+  ["mother / mom","mamá","My mom is a cook."],["father / dad","papá","My dad is a driver."],["parents","papás","My parents live in Etla."],["brother","hermano","I have one brother."],["sister","hermana","My sister is older."],["son","hijo","Our son is ten."],["daughter","hija","Their daughter is three."],["children / kids","hijos, niños","We have two kids."],["grandmother","abuela","My grandmother makes mole."],["grandfather","abuelo","My grandfather is eighty."],["aunt","tía","My aunt lives in Los Angeles."],["uncle","tío","My uncle has a taxi."],["cousin","primo, prima","I have twenty cousins!"]]},
+ {h:"Couples · Parejas", words:[
+  ["husband","esposo","This is my husband."],["wife","esposa","This is my wife."],["boyfriend","novio","Her boyfriend is American."],["girlfriend","novia","His girlfriend is from Spain."],["married","casado, casada","They're married."],["single","soltero, soltera","I'm single."],["engaged","comprometido, comprometida","We're engaged!"],["divorced","divorciado, divorciada","He's divorced."]]},
+ {h:"Describing family · Describir a la familia", words:[
+  ["older","mayor","My older brother lives in Puebla."],["younger","menor","My younger sister studies."],["a big family","una familia grande","I have a big family."],["a small family","una familia pequeña","We're a small family."],["a baby","un bebé","They have a baby."],["a pet","una mascota","Do you have any pets?"],["a dog / a cat","un perro / un gato","We have a dog and a cat."]]}
+ ],
+ items:[
+ {t:"Brothers and Sisters", roles:{w:{name:"Luis",es:"Mesero"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"Luis y Rosa hablan de sus familias.",
+  lines:[["w","Do you have any brothers or sisters?","¿Tienes hermanos?"],
+         ["g","Yes, I have three brothers.","Sí, tengo tres hermanos."],
+         ["w","Three brothers! No sisters?","¡Tres hermanos! ¿Ninguna hermana?"],
+         ["g","No, I'm the only girl. And I'm the youngest.","No, soy la única mujer. Y soy la menor."],
+         ["w","I have one sister. She's older than me.","Yo tengo una hermana. Es mayor que yo."],
+         ["g","What's her name?","¿Cómo se llama?"],
+         ["w","Her name is Elena. She's the teacher.","Se llama Elena. Es la maestra."]]},
+ {t:"Are You Married?", roles:{w:{name:"Student 1",es:"Compañero"}, g:{name:"Student 2",es:"Compañera"}}, scene:"Dos compañeros practican en la clase de inglés.",
+  lines:[["w","Are you married?","¿Estás casada?"],
+         ["g","Yes, I am. My husband's name is Diego.","Sí. Mi esposo se llama Diego."],
+         ["w","Do you have any children?","¿Tienen hijos?"],
+         ["g","Yes, we have a son and a daughter.","Sí, tenemos un hijo y una hija."],
+         ["w","How old are they?","¿Cuántos años tienen?"],
+         ["g","Our son is seven and our daughter is four. What about you?","Nuestro hijo tiene siete y nuestra hija tiene cuatro. ¿Y tú?"],
+         ["w","I'm single, but I have a girlfriend.","Soy soltero, pero tengo novia."]]},
+ {t:"A Family Dinner", scene:"Una clienta presenta a su familia. Ella habla primero del tema.",
+  lines:[["g","Good evening! This is my husband, and these are our kids.","¡Buenas noches! Este es mi esposo, y estos son nuestros hijos."],
+         ["w","Welcome! You have a beautiful family.","¡Bienvenidos! Tienen una familia muy bonita."],
+         ["g","Thank you. Today is our son's birthday. He's ten.","Gracias. Hoy es el cumpleaños de nuestro hijo. Cumple diez."],
+         ["w","Happy birthday! Do you like chocolate?","¡Feliz cumpleaños! ¿Te gusta el chocolate?"],
+         ["g","He loves it! And his sister does too.","¡Le encanta! Y a su hermana también."],
+         ["w","Then I have the perfect dessert for them.","Entonces tengo el postre perfecto para ellos."]]},
+ {t:"Listen: Families", label:"Listen", tip:"Listen and choose or write. / Escucha y escoge o escribe.", doneMsg:"You can understand people talking about their family. / Ya entiendes cuando hablan de su familia.", quiz:[
+  {q:"How many sisters does she have?", h:"¿Cuántas hermanas tiene ella?", say:"I have one brother and four sisters.", type:["4","four"]},
+  {q:"Is he married?", h:"¿Está casado?", say:"No, I'm not married. I'm single.", opts:["Yes, he is.","No, he isn't."], r:1},
+  {q:"How old is her daughter?", h:"¿Cuántos años tiene su hija?", say:"We have a daughter. She's thirteen.", type:["13","thirteen"]},
+  {q:"Who is Kevin?", h:"¿Quién es Kevin?", say:"This is my cousin. His name is Kevin.", opts:["Her brother","Her cousin","Her husband"], r:1},
+  {q:"Does he have any brothers or sisters?", h:"¿Tiene hermanos?", say:"No, I don't. I'm an only child.", opts:["Yes, one.","Yes, many.","No, he doesn't."], r:2},
+  {q:"Who lives in Los Angeles?", h:"¿Quién vive en Los Ángeles?", say:"My parents live here, but my uncle lives in Los Angeles.", opts:["Her parents","Her uncle","Her aunt"], r:1}]},
+ {t:"Rosa's Family", label:"Read", tip:"Read and choose. / Lee y escoge.", doneMsg:"You can read about a family. / Ya puedes leer sobre una familia.",
+  img:`<table class="board"><caption>ROSA'S FAMILY</caption><tbody><tr><th>Teresa</th><td>mother · 58</td></tr><tr><th>Ramón</th><td>father · 61</td></tr><tr><th>Andrés</th><td>brother · 36 · married</td></tr><tr><th>Julio</th><td>brother · 33 · married</td></tr><tr><th>Beto</th><td>brother · 30 · single</td></tr><tr><th>Rosa</th><td>28 · single</td></tr></tbody></table>`, quiz:[
+  ["Who is Teresa?","¿Quién es Teresa?",["Rosa's sister","Rosa's mother","Rosa's aunt"],1],
+  ["How old is Ramón?","¿Cuántos años tiene Ramón?",["He has 61 years.","He's sixty-one.","He's sixteen-one."],1],
+  ["Who is the oldest brother?","¿Quién es el hermano mayor?",["Andrés","Julio","Beto"],0],
+  ["Is Beto married?","¿Beto está casado?",["Yes, he is.","No, he isn't.","No, she isn't."],1],
+  ["Does Rosa have any sisters?","¿Rosa tiene hermanas?",["Yes, she does.","No, she doesn't.","Yes, three."],1]]},
+ {t:"Check: Family", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["___ you have any brothers or sisters?","¿Tienes hermanos?",["Are","Do","Does"],1],
+  ["___ you married?","¿Estás casado?",["Are","Do","Have"],0],
+  ["Tengo treinta años.","¿Cómo se dice?",["I have thirty years.","I'm thirty years old.","I'm thirty years."],1],
+  ["My mother and my father are my ___.","Mi mamá y mi papá son mis…",["relatives","parents","fathers"],1],
+  ["“Mis hijos” is:","¿Cómo se dice?",["my childs","my children","my brothers"],1],
+  ["Which question is too personal for a guest?","¿Qué pregunta es muy personal para un cliente?",["Where are you from?","Is this your first time in Oaxaca?","How old are you?"],2],
+  {q:"I have one brother and one ___.", h:"Tengo un hermano y una hermana.", type:["sister"]},
+  {q:"How ___ is your son? He's seven.", h:"¿Cuántos años tiene tu hijo? Tiene siete.", type:["old"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>

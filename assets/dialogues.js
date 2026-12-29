@@ -10,6 +10,8 @@
 //   say = text the student hears but doesn't see (Listen / Slow buttons). The item can set its own label, tip and doneMsg.
 // The lesson page shows the steps in groups (Learn, Dialogues, Practice). Explanations + grammar open at #learn, word lists at #words,
 //   items at #1, #2… Study steps already opened are kept in <id>.seen; they don't count as progress or go to the Sheet.
+// An item {t, card:{fields:[{k,q,ph,h?,s,no?}], …}} is a card about the student: s is the sentence (… = the answer), no = the sentence for "no".
+//   What they write stays in this browser (<id>.card) and never goes to the Sheet.
 // An item can set its own roles:{w:{…}, g:{…}} (e.g. Captain and New waiter); the colours stay waiter = w, guest = g.
 (function(){
 const D=window.DIALOGUES, IT=D.items;
@@ -32,7 +34,7 @@ const UI=Object.assign({
   lessonDone:"Lesson finished! / ¡Lección terminada!", steps:(a,b)=>`${a} of ${b} done · ${a} de ${b}`, how:"How does it work? / ¿Cómo funciona?",
   learnH:"Learn · Aprende", dialH:"Dialogues · Diálogos", pracH:"Practice · Practica",
   learnT:"Explanation", learnS:"Explicación en español y gramática", gramS:"Las frases que necesitas", wordsT:"Words", wordsS:n=>`${n} palabras y frases para escuchar`,
-  look:"Open", seen:"Seen ✓"
+  cardS:"Tu propia presentación", look:"Open", seen:"Seen ✓"
 }, D.ui||{});
 
 const KEY=D.id+".v1", NKEY=D.id+".name";
@@ -117,10 +119,10 @@ function home(){
   const row=(x,mark,t,sub,ok,label)=>`<li><button class="ticket${x===now?" now":""}" ${typeof x==="number"?`data-i="${x}"`:""} data-h="${hashOf(x)}"${x===now?' aria-current="step"':""}>
     <span class="num${ok?" ok":""}">${ok?"✓":mark}</span><span class="t">${t}<span class="s">${sub}</span></span>
     <span class="state ${ok?"done":"open"}">${label}</span></button></li>`;
-  const item=i=>row(i,i+1,IT[i].t,IT[i].quiz?UI.qs(IT[i].quiz.length):UI.lines(IT[i].lines.length),done.includes(i),done.includes(i)?UI.done:UI.open);
+  const item=i=>row(i,i+1,IT[i].t,IT[i].quiz?UI.qs(IT[i].quiz.length):IT[i].card?UI.cardS:UI.lines(IT[i].lines.length),done.includes(i),done.includes(i)?UI.done:UI.open);
   const words=(D.vocab||[]).reduce((a,g)=>a+g.words.length,0);
   const studyRows=SEQ.filter(x=>typeof x!=="number").map(x=>row(x,x==="learn"?"i":"Aa",stepT(x),x==="learn"?(D.notes?UI.learnS:UI.gramS):UI.wordsS(words),seen.includes(x),seen.includes(x)?UI.seen:UI.look)).join("");
-  const idx=IT.map((_,i)=>i), dial=idx.filter(i=>!IT[i].quiz).map(item).join(""), prac=idx.filter(i=>IT[i].quiz).map(item).join("");
+  const idx=IT.map((_,i)=>i), dial=idx.filter(i=>IT[i].lines).map(item).join(""), prac=idx.filter(i=>!IT[i].lines).map(item).join("");
   const group=(h,rows)=>rows?`<section class="step"><h2 class="sh">${h}</h2><ul class="tickets">${rows}</ul></section>`:"";
   app.innerHTML=`
   <header><nav class="crumbs"><a href="${D.back.href}">← ${HUB}</a></nav><span class="mono">${D.kicker.replace(/^Casa Jacaranda · (?=.* · )/,"")}</span><h1>${D.title}</h1><p class="sub">${D.sub}</p></header>
@@ -172,7 +174,7 @@ function groupHTML(G,head,cls){
 const mixOpts=n=>{const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const asQ=x=>Array.isArray(x)?{q:x[0],h:x[1],opts:x[2],r:x[3]}:x;
 // Typed answers: ignore capitals, $, commas, hyphens, "and" and the word pesos, so "$1,150" = "1150 pesos" and "forty-five" = "Forty five".
-const plain=t=>String(t).toLowerCase().replace(/[$,.!?¿¡]/g,"").replace(/-/g," ").replace(/\b(pesos?|and)\b/g," ").replace(/\s+/g," ").trim();
+const plain=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[$,.!?¿¡]/g,"").replace(/-/g," ").replace(/\b(pesos?|and)\b/g," ").replace(/\s+/g," ").trim();
 function showQuiz(i){
   const d=IT[i], QS=d.quiz.map(asQ), solved=done.includes(i), got=new Set();
   const A=around(i);
@@ -216,6 +218,40 @@ function showQuiz(i){
   window.scrollTo(0,0);
 }
 
+// Two very common slips are fixed on the card: "waiter" → "a waiter", and "I like to cooking" → "I like cooking".
+const JOBS=/^(waiter|waitress|cook|chef|bartender|dishwasher|manager|host|hostess|cashier|teacher|student|nurse|doctor|driver|taxi driver|artist|engineer|lawyer|farmer|musician|guide|tour guide|photographer)$/i;
+function sentence(f,x){
+  if(f.k==="job"&&JOBS.test(x)) x=(/^[aeiou]/i.test(x)?"an ":"a ")+x;
+  const s=f.k==="like"&&/^[a-z]{2,}ing\b/i.test(x)&&!/^(sing|bring)\b/i.test(x)?f.s.replace("like to","like"):f.s;
+  return s.replace("…",()=>x);
+}
+// The student's own card: a short form, then their introduction to read and hear.
+function showCard(i){
+  const d=IT[i], C=d.card, CKEY=D.id+".card", A=around(i); let v=get(CKEY,{})||{};
+  app.innerHTML=`${A.top}<article class="slip"><div class="sliphead"><span class="mono">${d.label} · ${D.level}</span></div><h2>${d.t}</h2><div id="card"></div></article>${A.nav}`;
+  wireAround();
+  const box=document.getElementById("card");
+  const form=()=>{
+    box.innerHTML=`<form class="aboutform"><p class="order">${C.tip}</p>${C.fields.map(f=>`<label>${f.q}${f.h?`<small>${f.h}</small>`:""}<input name="${f.k}" maxlength="80" autocomplete="off" placeholder="${f.ph}" value="${esc(v[f.k]||(f.k==="name"?getName():""))}"></label>`).join("")}
+      <div class="btns"><button class="primary" type="submit">${C.make}</button></div><p class="tip">${C.note}</p></form>`;
+    box.firstChild.onsubmit=ev=>{ev.preventDefault();const n={};C.fields.forEach(f=>{const x=ev.target.elements[f.k].value.trim().replace(/[.!]+$/,"");if(x)n[f.k]=x});
+      if(!Object.keys(n).length){ev.target.elements[0].focus();return}
+      v=n;put(CKEY,v);if(!done.includes(i)){done.push(i);put(KEY,done);report(i,"Finished")}card()};
+  };
+  const card=()=>{
+    const says=C.fields.filter(f=>v[f.k]).map(f=>f.no&&/^(no|none|zero|0)$/i.test(v[f.k])?f.no:sentence(f,v[f.k]));
+    box.innerHTML=`<div class="mycard"><h3>${C.title}</h3>${says.concat(C.end).map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+      ${canSpeak?`<button class="listen" id="listen">${UI.listen}</button>`:""}<p>${UI.rightMsg}</p>${afterBtns(i)}<button class="toggle" type="button" id="edit">${C.edit}</button>`;
+    const L=document.getElementById("listen");
+    if(L&&window.StoryPlayer) StoryPlayer({mount:L,paras:[...box.querySelectorAll(".mycard p")],lang:D.lang,base:.8,getVoice:()=>{if(!voice)pickVoice();return voice},labels:UI});
+    document.getElementById("bk").onclick=goHome;
+    document.getElementById("edit").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}form()};
+    window.scrollTo(0,0);
+  };
+  Object.keys(v).length?card():form();
+  window.scrollTo(0,0);
+}
+
 // Shuffle so that no line stays in its place when possible (and never the same order as the answer).
 function mix(n){
   const a=[...Array(n).keys()];
@@ -229,6 +265,7 @@ function mix(n){
 function show(i){
   onHome=false;
   if(IT[i].quiz) return showQuiz(i);
+  if(IT[i].card) return showCard(i);
   const d=IT[i], R=d.roles||D.roles, solved=done.includes(i);
   const bar=(k)=>{const [role,text,tr]=d.lines[k];
     return `<li class="bar ${role}" data-k="${k}"><span class="who">${R[role].name}<small>${R[role].es}</small></span>

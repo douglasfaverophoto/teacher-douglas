@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 1: Say hello, say your name and spell it.">
+<title>Conversation 1 · What's Your Name?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convName", short:"Conversation 1 Name", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 1 of 7",
+ title:"What's your <span>name?</span>",
+ sub:"Say hello, say your name and spell it. / Saluda, di tu nombre y deletréalo.",
+ prevPage:{href:"/english/restaurant/basics/hours/#7", t:"Unit 1 · Check: Hours"},
+ nextPage:{href:"/english/restaurant/conversation/from/", t:"Lesson 2 · Where Are You From?"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Presentarte", html:`<ul><li><b>What's your name?</b> = ¿Cómo te llamas? / ¿Cómo se llama? En inglés no hay tú y usted: siempre es <b>you</b>.</li><li>Puedes contestar <b>My name is Luis</b> o, más natural, <b>I'm Luis</b>.</li><li>Después de los nombres, se dice <b>Nice to meet you</b> (mucho gusto). La respuesta es <b>Nice to meet you too</b>.</li></ul>`},
+ {h:"Nombre y apellido", html:`<p><b>First name</b> es el nombre y <b>last name</b> es el apellido. En Estados Unidos casi todos usan un solo apellido.</p><p>Con el apellido, usa <b>Mr.</b> (señor) o <b>Ms.</b> (señora o señorita): Mr. Miller, Ms. Clark. No se dice «Mr. Kevin».</p>`},
+ {h:"Deletrear", html:`<p>Los clientes deletrean su apellido en las reservaciones. Cuidado con estas letras:</p><ul><li><b>A</b> se dice «ei», <b>E</b> se dice «i», <b>I</b> se dice «ai».</li><li><b>G</b> se dice «yi» y <b>J</b> se dice «yei».</li></ul>`}
+ ],
+ grammar:[
+ {h:"Names · Nombres", words:[
+  ["What's your name?","¿Cómo te llamas? / ¿Cómo se llama?",""],
+  ["My name is Luis.","Me llamo Luis.",""],
+  ["I'm Luis.","Soy Luis.",""],
+  ["What's your last name?","¿Cuál es tu apellido?",""],
+  ["It's Reyes.","Es Reyes.",""],
+  ["How do you spell that?","¿Cómo se escribe? (deletrear)",""],
+  ["Nice to meet you.","Mucho gusto.",""],
+  ["Nice to meet you too.","Igualmente.",""]]},
+ {h:"His and her · Su", words:[
+  ["What's his name?","¿Cómo se llama él?",""],
+  ["His name is Kevin.","Él se llama Kevin.",""],
+  ["What's her name?","¿Cómo se llama ella?",""],
+  ["Her name is Sarah.","Ella se llama Sarah.",""]]}
+ ],
+ vocab:[
+ {h:"Hello and goodbye · Saludos y despedidas", words:[
+  ["Hi. / Hello.","Hola.",""],["Good morning.","Buenos días.",""],["Good afternoon.","Buenas tardes.",""],["Good evening.","Buenas noches. (al llegar)",""],["Good night.","Buenas noches. (al irse)",""],["How are you?","¿Cómo estás? / ¿Cómo está?",""],["I'm fine, thank you. And you?","Bien, gracias. ¿Y tú?",""],["See you later.","Nos vemos.",""],["Have a nice day.","Que tenga buen día.",""]]},
+ {h:"The alphabet · El abecedario", tight:true, words:[
+  ["A","ei"],["B","bi"],["C","si"],["D","di"],["E","i"],["F","ef"],["G","yi"],["H","eich"],["I","ai"],["J","yei"],["K","kei"],["L","el"],["M","em"],["N","en"],["O","ou"],["P","pi"],["Q","kiu"],["R","ar"],["S","es"],["T","ti"],["U","iu"],["V","vi"],["W","dábliu"],["X","ex"],["Y","uai"],["Z","zi"]]},
+ {h:"Name words · Palabras para nombres", words:[
+  ["first name","nombre","My first name is Luis."],
+  ["last name","apellido","My last name is Reyes."],
+  ["nickname","apodo","My nickname is Lucho."],
+  ["Mr.","señor","Good evening, Mr. Miller."],
+  ["Ms.","señora / señorita","Good evening, Ms. Clark."],
+  ["friend","amigo, amiga","This is my friend Rosa."]]}
+ ],
+ items:[
+ {t:"Nice to Meet You", roles:{w:{name:"Luis",es:"Mesero"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"Es el primer día de Rosa en el restaurante.",
+  lines:[["w","Hi! I'm Luis. What's your name?","¡Hola! Soy Luis. ¿Cómo te llamas?"],
+         ["g","Hi, Luis. My name is Rosa.","Hola, Luis. Me llamo Rosa."],
+         ["w","Nice to meet you, Rosa.","Mucho gusto, Rosa."],
+         ["g","Nice to meet you too.","Igualmente."],
+         ["w","Is this your first day?","¿Es tu primer día?"],
+         ["g","Yes, it is. I'm a little nervous!","Sí. ¡Estoy un poco nerviosa!"]]},
+ {t:"How Do You Spell That?", scene:"El mesero busca una reservación.",
+  lines:[["w","Good evening. What's your last name, please?","Buenas noches. ¿Cuál es su apellido, por favor?"],
+         ["g","It's Hughes.","Es Hughes."],
+         ["w","I'm sorry, how do you spell that?","Disculpe, ¿cómo se escribe?"],
+         ["g","H, U, G, H, E, S.","H, U, G, H, E, S."],
+         ["w","Thank you, Ms. Hughes. And your first name?","Gracias, señora Hughes. ¿Y su nombre?"],
+         ["g","Emma. E, M, M, A.","Emma. E, M, M, A."],
+         ["w","Perfect. Your table is ready, Ms. Hughes.","Perfecto. Su mesa está lista, señora Hughes."]]},
+ {t:"This Is My Friend", scene:"Un cliente regresa y presenta a su amigo.",
+  lines:[["g","Good evening, Luis! How are you?","¡Buenas noches, Luis! ¿Cómo está?"],
+         ["w","I'm fine, thank you, Ms. Clark. And you?","Bien, gracias, señora Clark. ¿Y usted?"],
+         ["g","Very well. This is my friend. His name is Kevin.","Muy bien. Este es mi amigo. Se llama Kevin."],
+         ["w","Nice to meet you, Kevin. Welcome!","Mucho gusto, Kevin. ¡Bienvenido!"],
+         ["g","Kevin, Luis is the best waiter in Oaxaca.","Kevin, Luis es el mejor mesero de Oaxaca."],
+         ["w","Thank you! You're very kind.","¡Gracias! Es muy amable."]]},
+ {t:"Listen: Spell the Name", label:"Listen", tip:"Listen to the letters and write the name. / Escucha las letras y escribe el nombre.", doneMsg:"You can write a guest's name. / Ya puedes escribir el nombre de un cliente.", quiz:[
+  {q:"What's the name?", h:"¿Cuál es el nombre?", say:"A. N. N.", type:["Ann"]},
+  {q:"What's the name?", h:"¿Cuál es el nombre?", say:"J. A. C. K.", type:["Jack"]},
+  {q:"What's the last name?", h:"¿Cuál es el apellido?", say:"K. I. N. G.", type:["King"]},
+  {q:"What's the last name?", h:"¿Cuál es el apellido?", say:"R. E. E. D.", type:["Reed"]},
+  {q:"What's the last name?", h:"¿Cuál es el apellido?", say:"B. A. I. L. E. Y.", type:["Bailey"]},
+  {q:"What's the last name?", h:"¿Cuál es el apellido?", say:"G. R. A. Y.", type:["Gray"]}]},
+ {t:"Check: Names", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["What's your name?","¿Cómo te llamas?",["I'm Luis.","I'm fine.","It's Luis's."],0],
+  ["Nice to meet you.","Mucho gusto.",["Good night.","Nice to meet you too.","I'm nice too."],1],
+  ["Kevin Miller. “Miller” is his ___.","Miller es su…",["first name","last name","nickname"],1],
+  ["A guest arrives at 8 p.m. You say:","Un cliente llega a las 8 p.m. Dices:",["Good night!","Good evening!","Good morning!"],1],
+  ["What's ___ name? Her name is Sarah.","¿Cómo se llama ella?",["his","her","she"],1],
+  ["You don't know how to write a name. You ask:","No sabes cómo se escribe un nombre. Preguntas:",["How do you spell that?","How do you do that?","How much is that?"],0],
+  {q:"My ___ is Rosa.", h:"Me llamo Rosa.", type:["name"]},
+  {q:"Nice to ___ you.", h:"Mucho gusto.", type:["meet"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>

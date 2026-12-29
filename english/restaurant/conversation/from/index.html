@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 2: Your city, your home and your languages.">
+<title>Conversation 2 · Where Are You From?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convFrom", short:"Conversation 2 From", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 2 of 7",
+ title:"Where are you <span>from?</span>",
+ sub:"Your city, your home and your languages. / Tu ciudad, tu casa y tus idiomas.",
+ prevPage:{href:"/english/restaurant/conversation/name/#5", t:"Lesson 1 · What's Your Name?"},
+ nextPage:{href:"/english/restaurant/conversation/contact/", t:"Lesson 3 · Phone, Address, Email"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"¿De dónde eres?", html:`<ul><li><b>Where are you from?</b> = ¿De dónde eres? La respuesta lleva <b>from</b>: I'm <b>from</b> Oaxaca.</li><li><b>Where do you live?</b> = ¿Dónde vives? La respuesta lleva <b>in</b>: I live <b>in</b> Xochimilco.</li></ul><p>No son lo mismo: puedes ser <b>from</b> Puebla y vivir <b>in</b> Oaxaca.</p>`},
+ {h:"Are y do", html:`<p>Con <b>from</b> se usa <b>are</b>: Where <b>are</b> you from? Con los demás verbos (live, speak, work) se usa <b>do</b>: Where <b>do</b> you live?</p><p>Con he y she: Where <b>is</b> she from? Where <b>does</b> she live? She live<b>s</b> in Chicago.</p>`},
+ {h:"Países y nacionalidades", html:`<p>En inglés, los países, las nacionalidades y los idiomas llevan <b>mayúscula</b>: <b>M</b>exico, <b>M</b>exican, <b>S</b>panish.</p><p>Mucha gente de Estados Unidos dice su ciudad o su estado, no su país: «I'm from Texas.»</p>`}
+ ],
+ grammar:[
+ {h:"From and live · Ser de y vivir", words:[
+  ["Where are you from?","¿De dónde eres? / ¿De dónde es?",""],
+  ["I'm from Oaxaca.","Soy de Oaxaca.",""],
+  ["Are you from here?","¿Eres de aquí?",""],
+  ["Yes, I am. / No, I'm not.","Sí. / No.",""],
+  ["Where do you live?","¿Dónde vives?",""],
+  ["I live in Oaxaca City.","Vivo en la ciudad de Oaxaca.",""],
+  ["I live near the Zócalo.","Vivo cerca del Zócalo.",""],
+  ["I live with my family.","Vivo con mi familia.",""]]},
+ {h:"Languages · Idiomas", words:[
+  ["What languages do you speak?","¿Qué idiomas hablas?",""],
+  ["I speak Spanish and a little English.","Hablo español y un poco de inglés.",""],
+  ["Do you speak Zapotec?","¿Hablas zapoteco?",""],
+  ["Yes, I do. / No, I don't.","Sí. / No.",""],
+  ["I'm learning English.","Estoy aprendiendo inglés.",""]]}
+ ],
+ vocab:[
+ {h:"Countries · Países", words:[
+  ["Mexico","México","I'm Mexican."],["the United States","Estados Unidos","I'm American."],["Canada","Canadá","I'm Canadian."],["England","Inglaterra","I'm English."],["France","Francia","I'm French."],["Germany","Alemania","I'm German."],["Italy","Italia","I'm Italian."],["Spain","España","I'm Spanish."],["Japan","Japón","I'm Japanese."],["Brazil","Brasil","I'm Brazilian."]]},
+ {h:"Places to live · Lugares para vivir", words:[
+  ["a city","una ciudad","Oaxaca is a city."],["a town","un pueblo (grande)","Tlacolula is a town."],["a village","un pueblo (chico)","I'm from a small village."],["a neighborhood","un barrio / una colonia","It's a quiet neighborhood."],["the coast","la costa","She's from the coast."],["the mountains","la sierra / las montañas","He's from the mountains."],["a house","una casa","I live in a house."],["an apartment","un departamento","I live in an apartment."]]},
+ {h:"Near and far · Cerca y lejos", words:[
+  ["near","cerca de","I live near the market."],["far from","lejos de","I don't live far from here."],["here","aquí","I was born here."],["there","allá","My parents live there."],["ten minutes away","a diez minutos","My house is ten minutes away."]]}
+ ],
+ items:[
+ {t:"Where Are You From?", scene:"El mesero platica con una clienta.",
+  lines:[["w","Is this your first time in Oaxaca?","¿Es su primera vez en Oaxaca?"],
+         ["g","Yes, it is. I love it!","Sí. ¡Me encanta!"],
+         ["w","Where are you from?","¿De dónde es?"],
+         ["g","I'm from Canada, but I live in Chicago. And you?","Soy de Canadá, pero vivo en Chicago. ¿Y usted?"],
+         ["w","I'm from here. I'm from Oaxaca.","Soy de aquí. Soy de Oaxaca."],
+         ["g","Lucky you! It's a beautiful city.","¡Qué suerte! Es una ciudad hermosa."]]},
+ {t:"Where Do You Live?", roles:{w:{name:"Luis",es:"Mesero"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"Luis y Rosa salen del trabajo.",
+  lines:[["w","Where do you live, Rosa?","¿Dónde vives, Rosa?"],
+         ["g","I live in Jalatlaco. It's ten minutes away.","Vivo en Jalatlaco. Está a diez minutos."],
+         ["w","Oh, that's near. Do you live with your family?","Ah, está cerca. ¿Vives con tu familia?"],
+         ["g","No, I live with a friend. My family lives in Juchitán.","No, vivo con una amiga. Mi familia vive en Juchitán."],
+         ["w","So you're from the Isthmus!","¡Entonces eres del Istmo!"],
+         ["g","Yes, I am. Do you live near here too?","Sí. ¿Tú también vives cerca?"],
+         ["w","No, I live far from here. I take the bus.","No, vivo lejos de aquí. Tomo el camión."]]},
+ {t:"What Languages Do You Speak?", scene:"Un cliente felicita al mesero por su inglés.",
+  lines:[["g","Your English is very good!","¡Su inglés es muy bueno!"],
+         ["w","Thank you! I'm still learning.","¡Gracias! Todavía estoy aprendiendo."],
+         ["g","What other languages do you speak?","¿Qué otros idiomas habla?"],
+         ["w","I speak Spanish and Zapotec.","Hablo español y zapoteco."],
+         ["g","Zapotec! Did you learn it at home?","¡Zapoteco! ¿Lo aprendió en casa?"],
+         ["w","Yes, from my grandmother. She lives in Teotitlán.","Sí, de mi abuela. Ella vive en Teotitlán."]]},
+ {t:"Listen: Who Is From Where?", label:"Listen", tip:"Listen and choose. / Escucha y escoge.", doneMsg:"You can understand where people are from. / Ya entiendes de dónde es la gente.", quiz:[
+  {q:"Where is she from?", h:"¿De dónde es ella?", say:"Hi, I'm Sarah. I'm from Texas.", opts:["Texas","Chicago","Canada"], r:0},
+  {q:"Where does he live?", h:"¿Dónde vive él?", say:"I'm from Germany, but I live in Mexico City.", opts:["Germany","Mexico City","Oaxaca"], r:1},
+  {q:"What does she speak?", h:"¿Qué idiomas habla ella?", say:"I speak French and a little Spanish.", opts:["French and English","French and Spanish","Only Spanish"], r:1},
+  {q:"Does he live near the restaurant?", h:"¿Vive cerca del restaurante?", say:"I live near here. It's five minutes away.", opts:["Yes, he does.","No, he doesn't."], r:0},
+  {q:"Who does she live with?", h:"¿Con quién vive ella?", say:"I live in an apartment with my sister.", opts:["Her friend","Her parents","Her sister"], r:2},
+  {q:"Is he from Oaxaca?", h:"¿Él es de Oaxaca?", say:"I live in Oaxaca, but I'm not from here. I'm from Puebla.", opts:["Yes, he is.","No, he isn't."], r:1}]},
+ {t:"Check: Where Are You From?", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["Where ___ you from?","¿De dónde eres?",["do","are","is"],1],
+  ["Where ___ you live?","¿Dónde vives?",["are","do","does"],1],
+  ["She ___ in Chicago.","Ella vive en Chicago.",["live","lives","living"],1],
+  ["Do you speak English?","¿Hablas inglés?",["Yes, I am.","Yes, a little.","Yes, I'm English."],1],
+  ["A person from the United States is ___.","Una persona de Estados Unidos es…",["American","english","Canadian"],0],
+  ["Soy de aquí.","¿Cómo se dice?",["I'm from here.","I live from here.","I'm of here."],0],
+  {q:"I'm ___ Oaxaca.", h:"Soy de Oaxaca.", type:["from"]},
+  {q:"I live ___ a small town.", h:"Vivo en un pueblo.", type:["in"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>

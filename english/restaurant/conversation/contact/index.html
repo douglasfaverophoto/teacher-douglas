@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 3: Phone number, address, email and ID card.">
+<title>Conversation 3 · Phone, Address, Email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convContact", short:"Conversation 3 Contact", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 3 of 7",
+ title:"Your <span>information</span>",
+ sub:"Phone number, address, email and ID card. / Teléfono, dirección, correo y credencial.",
+ prevPage:{href:"/english/restaurant/conversation/from/#5", t:"Lesson 2 · Where Are You From?"},
+ nextPage:{href:"/english/restaurant/conversation/work/", t:"Lesson 4 · What Do You Do?"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Tu información", html:`<p>Estas preguntas salen en formularios, en trabajos y en reservaciones. Casi todas empiezan con <b>What's your…?</b></p><ul><li><b>What's your</b> phone number?</li><li><b>What's your</b> address?</li><li><b>What's your</b> email?</li></ul><p>La respuesta empieza con <b>It's…</b></p>`},
+ {h:"Direcciones: primero el número", html:`<p>En inglés, el número va <b>antes</b> de la calle: Reforma 25 = <b>25 Reforma Street</b>.</p><p>El código postal es <b>zip code</b> y se dice número por número: six eight zero zero zero.</p>`},
+ {h:"Cómo decir un correo", html:`<ul><li><b>@</b> se dice <b>at</b></li><li><b>.</b> se dice <b>dot</b></li><li><b>_</b> se dice <b>underscore</b> y <b>-</b> se dice <b>dash</b></li></ul><p>luis.reyes@example.com = «luis <b>dot</b> reyes <b>at</b> example <b>dot</b> com»</p>`},
+ {h:"Cuida tu información", html:`<p>Si un cliente pide tu teléfono y no quieres darlo, puedes decir con amabilidad: <b>I'm sorry, I can't give you my number, but here's the restaurant's number.</b></p>`}
+ ],
+ grammar:[
+ {h:"What's your…? · ¿Cuál es tu…?", words:[
+  ["What's your phone number?","¿Cuál es tu número de teléfono?",""],
+  ["It's five five five, zero one three four.","Es 555 0134.",""],
+  ["What's your address?","¿Cuál es tu dirección?",""],
+  ["It's 25 Reforma Street.","Es Reforma 25.",""],
+  ["What's your email?","¿Cuál es tu correo?",""],
+  ["What's your date of birth?","¿Cuál es tu fecha de nacimiento?",""],
+  ["It's May 3rd, 1998.","Es el 3 de mayo de 1998.",""]]},
+ {h:"Asking for help · Pedir ayuda", words:[
+  ["Can you repeat that, please?","¿Me lo repite, por favor?",""],
+  ["Can you write it here, please?","¿Lo puede escribir aquí, por favor?",""],
+  ["Is that correct?","¿Es correcto?",""],
+  ["Please sign here.","Firme aquí, por favor.",""]]}
+ ],
+ vocab:[
+ {h:"On a form · En un formulario", words:[
+  ["first name","nombre",""],["last name","apellido",""],["address","dirección",""],["street","calle",""],["city","ciudad",""],["state","estado",""],["zip code","código postal",""],["phone number","número de teléfono",""],["email","correo electrónico",""],["date of birth","fecha de nacimiento",""],["nationality","nacionalidad",""],["signature","firma",""]]},
+ {h:"Phone and email · Teléfono y correo", words:[
+  ["cell phone","celular","It's my cell phone."],["to call","llamar","Can I call you?"],["to text","mandar mensaje","Text me, please."],["a message","un mensaje","Send me a message."],["at","@ · arroba",""],["dot","punto",""],["underscore","guion bajo",""],["dash","guion",""]]},
+ {h:"ID · Identificación", words:[
+  ["an ID","una identificación","Do you have an ID?"],["a passport","un pasaporte","My passport is at the hotel."],["a driver's license","una licencia de manejo","Here's my driver's license."],["a form","un formulario","Please fill out this form."],["to fill out","llenar (un formulario)","Fill out the form, please."]]}
+ ],
+ items:[
+ {t:"A New Job", roles:{w:{name:"Manager",es:"Gerente"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"La gerente llena un formulario con los datos de Rosa.",
+  lines:[["w","I need some information. What's your full name?","Necesito algunos datos. ¿Cuál es tu nombre completo?"],
+         ["g","Rosa López Santiago.","Rosa López Santiago."],
+         ["w","And what's your address?","¿Y cuál es tu dirección?"],
+         ["g","It's 48 Aldama Street, in Jalatlaco.","Es Aldama 48, en Jalatlaco."],
+         ["w","What's your phone number?","¿Cuál es tu número de teléfono?"],
+         ["g","It's five five five, zero one three four.","Es cinco cinco cinco, cero uno tres cuatro."],
+         ["w","Thank you, Rosa. Please sign here.","Gracias, Rosa. Firma aquí, por favor."]]},
+ {t:"What's Your Email?", scene:"Un cliente quiere recibir su recibo por correo.",
+  lines:[["g","Can you send the receipt to my email?","¿Puede mandar el recibo a mi correo?"],
+         ["w","Of course. What's your email?","Claro. ¿Cuál es su correo?"],
+         ["g","It's kevin dot miller at example dot com.","Es kevin punto miller arroba example punto com."],
+         ["w","Kevin dot miller. Is that M, I, L, L, E, R?","Kevin punto miller. ¿Es M, I, L, L, E, R?"],
+         ["g","Yes, that's correct.","Sí, es correcto."],
+         ["w","Great. I'm sending it now.","Muy bien. Se lo mando ahora."]]},
+ {t:"A Lost Jacket", scene:"Una clienta llama porque olvidó su chamarra.",
+  lines:[["g","Hello. I think I left my jacket there last night.","Hola. Creo que anoche dejé mi chamarra ahí."],
+         ["w","I can look for it. What's your name, please?","Puedo buscarla. ¿Cuál es su nombre, por favor?"],
+         ["g","It's Emma Hughes.","Emma Hughes."],
+         ["w","And what's your phone number, Ms. Hughes?","¿Y cuál es su número de teléfono, señora Hughes?"],
+         ["g","It's five five five, zero one eight seven. The jacket is blue.","Es cinco cinco cinco, cero uno ocho siete. La chamarra es azul."],
+         ["w","Thank you. I'll call you in ten minutes.","Gracias. Le llamo en diez minutos."]]},
+ {t:"Listen: Write the Information", label:"Listen", tip:"Listen and write. / Escucha y escribe.", doneMsg:"You can take someone's information. / Ya puedes tomar los datos de una persona.", quiz:[
+  {q:"What's the phone number?", h:"Escribe los 7 números juntos.", say:"My number is five five five, zero one six two.", type:["5550162","555 0162"]},
+  {q:"What's the street number?", h:"¿Cuál es el número de la calle?", say:"My address is thirty-two Morelos Street.", type:["32","thirty-two"]},
+  {q:"What's the zip code?", h:"¿Cuál es el código postal?", say:"The zip code is six eight zero five zero.", type:["68050"]},
+  {q:"What's the email?", h:"Escribe el correo completo.", say:"It's anna at example dot com.", type:["anna@example.com"]},
+  {q:"What's the room number?", h:"¿Cuál es el número de cuarto?", say:"I'm in room two fourteen.", type:["214","two fourteen"]},
+  {q:"What year was he born?", h:"¿En qué año nació?", say:"My date of birth is June second, nineteen eighty-five.", type:["1985"]}]},
+ {t:"Read the ID Card", label:"Read", tip:"Read the card and choose. / Lee la credencial y escoge.", doneMsg:"You can read an ID card. / Ya sabes leer una credencial.",
+  img:`<table class="board"><caption>CASA JACARANDA · STAFF CARD</caption><tbody><tr><th>First name</th><td>Rosa</td></tr><tr><th>Last name</th><td>López Santiago</td></tr><tr><th>Job</th><td>Waiter</td></tr><tr><th>Date of birth</th><td>May 3, 1998</td></tr><tr><th>Address</th><td>48 Aldama Street, Oaxaca</td></tr><tr><th>Phone</th><td>555 0134</td></tr></tbody></table>`, quiz:[
+  ["What's her first name?","¿Cuál es su nombre?",["López","Rosa","Santiago"],1],
+  ["What's her address?","¿Cuál es su dirección?",["48 Aldama Street","May 3, 1998","555 0134"],0],
+  ["When is her birthday?","¿Cuándo es su cumpleaños?",["On March 5th","On May 3rd","In 1998"],1],
+  ["What does she do?","¿En qué trabaja?",["She's a cook.","She's a manager.","She's a waiter."],2],
+  ["What's her phone number?","¿Cuál es su teléfono?",["Five five five, zero one three four","Five five five, zero one four three","Forty-eight"],0]]},
+ {t:"Check: Your Information", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["Juárez 10","¿Cómo se dice en inglés?",["Juárez Street ten","10 Juárez Street","Street Juárez 10"],1],
+  ["“@” is:","¿Cómo se dice?",["dot","at","dash"],1],
+  ["What's your address?","¿Cuál es tu dirección?",["It's 12 Hidalgo Street.","It's 555 0171.","I'm from Hidalgo."],0],
+  ["“Date of birth” means:","¿Qué significa?",["fecha de hoy","fecha de nacimiento","lugar de nacimiento"],1],
+  ["You didn't hear the number. You say:","No escuchaste el número. Dices:",["Can you repeat that, please?","Can you call that, please?","What number do you like?"],0],
+  {q:"What's your phone ___?", h:"¿Cuál es tu número de teléfono?", type:["number"]},
+  {q:"“.” in an email is “___”.", h:"El punto en un correo se dice…", type:["dot"]},
+  {q:"Please fill ___ this form.", h:"Por favor, llene este formulario.", type:["out","in"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>

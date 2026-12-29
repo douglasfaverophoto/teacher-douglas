@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English conversation, lesson 4: Your job and where you work.">
+<title>Conversation 4 · What Do You Do?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css?v=2">
+<link rel="stylesheet" href="/assets/dialogues.css?v=8">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"convWork", short:"Conversation 4 Work", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · Getting to Know You · Lesson 4 of 7",
+ title:"What do you <span>do?</span>",
+ sub:"Your job and where you work. / Tu trabajo y dónde trabajas.",
+ prevPage:{href:"/english/restaurant/conversation/contact/#6", t:"Lesson 3 · Phone, Address, Email"},
+ nextPage:{href:"/english/restaurant/conversation/family/", t:"Lesson 5 · Do You Have Any Brothers or Sisters?"},
+ back:{href:"/english/restaurant/#conversation", label:"Teacher Douglas · Restaurant English"},
+ ui:{howto:"<b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y practica las preguntas con un compañero."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"¿A qué te dedicas?", html:`<p><b>What do you do?</b> no es «¿qué haces?» en este momento. Quiere decir <b>¿a qué te dedicas?</b> Es la pregunta más común para empezar una conversación.</p><ul><li><b>What do you do?</b> I'm a waiter. (mi trabajo)</li><li><b>What are you doing?</b> I'm cleaning a table. (ahora)</li></ul>`},
+ {h:"I'm a… / I'm an…", html:`<p>En español decimos «soy mesero». En inglés siempre va <b>a</b> o <b>an</b>: <b>I'm a waiter</b>. No se dice «I'm waiter».</p><p>Usa <b>an</b> antes de sonido de vocal: <b>an</b> artist, <b>an</b> engineer.</p>`},
+ {h:"Work, job", html:`<ul><li><b>Work</b> es el verbo: I <b>work</b> at a restaurant.</li><li><b>Job</b> es el puesto: I have a new <b>job</b>.</li></ul><p>Con he y she, agrega -s: She work<b>s</b> at a hotel.</p>`}
+ ],
+ grammar:[
+ {h:"Your job · Tu trabajo", words:[
+  ["What do you do?","¿A qué te dedicas?",""],
+  ["I'm a waiter.","Soy mesero.",""],
+  ["Where do you work?","¿Dónde trabajas?",""],
+  ["I work at a restaurant.","Trabajo en un restaurante.",""],
+  ["Do you like your job?","¿Te gusta tu trabajo?",""],
+  ["Yes, I love it.","Sí, me encanta.",""],
+  ["How long have you worked here?","¿Cuánto tiempo llevas trabajando aquí?",""],
+  ["Two years.","Dos años.",""]]},
+ {h:"He and she · Él y ella", words:[
+  ["What does she do?","¿A qué se dedica ella?",""],
+  ["She's a teacher.","Es maestra.",""],
+  ["Where does he work?","¿Dónde trabaja él?",""],
+  ["He works at a hotel.","Trabaja en un hotel.",""]]}
+ ],
+ vocab:[
+ {h:"In the restaurant · En el restaurante", words:[
+  ["a waiter","un mesero, una mesera","I'm a waiter."],["a cook","un cocinero, una cocinera","My brother is a cook."],["a chef","un chef","The chef is from Puebla."],["a bartender","un barman, una bartender","She's a bartender."],["a dishwasher","un lavaplatos","He's a dishwasher."],["a manager","un gerente, una gerente","The manager is in the office."]]},
+ {h:"Other jobs · Otros trabajos", words:[
+  ["a teacher","un maestro, una maestra","I'm a teacher."],["a student","un estudiante","I'm a student."],["a nurse","un enfermero, una enfermera","My wife is a nurse."],["a doctor","un doctor, una doctora","He's a doctor."],["a driver","un chofer","My father is a driver."],["an artist","un artista","My friend is an artist."],["an engineer","un ingeniero, una ingeniera","She's an engineer."],["a lawyer","un abogado, una abogada","I'm a lawyer."],["a farmer","un campesino, un agricultor","My grandfather is a farmer."]]},
+ {h:"About work · Sobre el trabajo", words:[
+  ["I'm retired.","Estoy jubilado.",""],["I'm on vacation.","Estoy de vacaciones.",""],["I work from home.","Trabajo desde casa.",""],["I have my own business.","Tengo mi propio negocio.",""],["I'm looking for a job.","Estoy buscando trabajo.",""],["I work and study.","Trabajo y estudio.",""],["full time","tiempo completo","I work full time."],["part time","medio tiempo","I work part time."]]}
+ ],
+ items:[
+ {t:"What Do You Do?", scene:"El mesero platica con un cliente en la barra.",
+  lines:[["w","Are you here on vacation?","¿Está aquí de vacaciones?"],
+         ["g","Yes, for one week. Then I go back to work.","Sí, una semana. Luego regreso al trabajo."],
+         ["w","What do you do?","¿A qué se dedica?"],
+         ["g","I'm a teacher. I teach math in Texas.","Soy maestro. Doy clases de matemáticas en Texas."],
+         ["w","My sister is a teacher too!","¡Mi hermana también es maestra!"],
+         ["g","Really? Where does she work?","¿De verdad? ¿Dónde trabaja?"],
+         ["w","She works at a school in Tlacolula.","Trabaja en una escuela en Tlacolula."]]},
+ {t:"Do You Like Your Job?", scene:"Una clienta le pregunta al mesero por su trabajo.",
+  lines:[["g","How long have you worked here?","¿Cuánto tiempo lleva trabajando aquí?"],
+         ["w","Three years.","Tres años."],
+         ["g","Do you like your job?","¿Le gusta su trabajo?"],
+         ["w","Yes, I do. I meet people from all over the world.","Sí. Conozco gente de todo el mundo."],
+         ["g","That's wonderful. What's the hardest part?","Qué bonito. ¿Qué es lo más difícil?"],
+         ["w","Saturday nights! They're very busy.","¡Los sábados en la noche! Hay muchísima gente."]]},
+ {t:"I Work and Study", roles:{w:{name:"Luis",es:"Mesero"}, g:{name:"Rosa",es:"Mesera nueva"}}, scene:"Luis y Rosa platican en su descanso.",
+  lines:[["w","Do you only work here, Rosa?","¿Solo trabajas aquí, Rosa?"],
+         ["g","No, I work here part time. I study in the morning.","No, trabajo aquí medio tiempo. Estudio en la mañana."],
+         ["w","What do you study?","¿Qué estudias?"],
+         ["g","Nursing. I want to be a nurse.","Enfermería. Quiero ser enfermera."],
+         ["w","That's great. My mother is a nurse.","Qué bien. Mi mamá es enfermera."],
+         ["g","Really? I have a lot of questions for her!","¿De verdad? ¡Tengo muchas preguntas para ella!"]]},
+ {t:"Listen: What Do They Do?", label:"Listen", tip:"Listen and choose. / Escucha y escoge.", doneMsg:"You can understand people's jobs. / Ya entiendes a qué se dedica la gente.", quiz:[
+  {q:"What does he do?", h:"¿A qué se dedica él?", say:"I'm a doctor. I work at a hospital in Boston.", opts:["He's a nurse.","He's a doctor.","He's a driver."], r:1},
+  {q:"What does she do?", h:"¿A qué se dedica ella?", say:"I'm a lawyer, but this week I'm on vacation!", opts:["She's a lawyer.","She's retired.","She's a teacher."], r:0},
+  {q:"Does he work?", h:"¿Él trabaja?", say:"I don't work now. I'm retired.", opts:["Yes, part time.","Yes, from home.","No, he's retired."], r:2},
+  {q:"Where does she work?", h:"¿Dónde trabaja ella?", say:"I'm an engineer. I work from home.", opts:["At home","At a hotel","At a school"], r:0},
+  {q:"What does his brother do?", h:"¿A qué se dedica su hermano?", say:"I'm a waiter, and my brother is a cook.", opts:["He's a waiter.","He's a cook.","He's a manager."], r:1}]},
+ {t:"Check: Work", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["What do you do?","¿A qué te dedicas?",["I'm fine.","I'm a waiter.","I'm eating."],1],
+  ["Soy mesero.","¿Cómo se dice?",["I'm waiter.","I'm a waiter.","I'm the waiter work."],1],
+  ["She's ___ artist.","Ella es artista.",["a","an","one"],1],
+  ["Where ___ he work?","¿Dónde trabaja él?",["do","is","does"],2],
+  ["He ___ at a hotel.","Él trabaja en un hotel.",["work","works","job"],1],
+  ["“I'm retired” means:","¿Qué significa?",["Estoy cansado.","Estoy jubilado.","Estoy de vacaciones."],1],
+  {q:"What do you ___? I'm a cook.", h:"¿A qué te dedicas? Soy cocinero.", type:["do"]},
+  {q:"I ___ at a restaurant.", h:"Trabajo en un restaurante.", type:["work"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=8"></script>
+</body>
+</html>
