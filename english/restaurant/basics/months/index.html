@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 5: months and dates, with Spanish help, dialogues and listening.">
+<title>Basics 5 · Months and Dates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=5">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsMonths", short:"Basics 5 Months", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 5 of 5",
+ title:"Months and <span>dates</span>",
+ sub:"Birthdays, reservations and holidays in Oaxaca. / Cumpleaños, reservaciones y fiestas en Oaxaca.",
+ prevPage:{href:"/english/restaurant/basics/days/#7", t:"Lesson 4 · Check"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Los meses y las fechas", html:`<ul><li>Los meses también llevan <b>mayúscula</b>: May, October.</li><li>Con el mes solo, usa <b>in</b>: <b>in</b> October.</li><li>Con el día, usa <b>on</b>: <b>on</b> October 5th.</li><li>Primero el mes y luego el día: <b>May 10th</b> = 10 de mayo.</li></ul>`},
+ {h:"First, second, third · Los números de las fechas", html:`<p>En las fechas no se dice «May ten». Se dice <b>May tenth</b>. Casi todos los números terminan en <b>‑th</b>, pero hay tres diferentes: <b>first</b> (1st), <b>second</b> (2nd) y <b>third</b> (3rd).</p><p>Lo mismo con 21st (twenty-<b>first</b>), 22nd (twenty-<b>second</b>), 23rd (twenty-<b>third</b>) y 31st (thirty-<b>first</b>).</p>`},
+ {h:"¡Cuidado! 5/10 no es el 5 de octubre", html:`<p>En Estados Unidos se escribe <b>mes/día/año</b>. Para un cliente de allá, <b>5/10</b> es el <b>10 de mayo</b>. Para nosotros es el 5 de octubre.</p><p>En una reservación, di siempre el nombre del mes: «<b>May</b> tenth?»</p>`},
+ {h:"El año", html:`<p>El año se dice en dos partes: 2027 = <b>twenty twenty-seven</b>. 1998 = <b>nineteen ninety-eight</b>.</p>`}
+ ],
+ grammar:[
+ {h:"When…? in / on · ¿Cuándo…?", words:[
+  ["When is your birthday?","¿Cuándo es su cumpleaños?",""],
+  ["It's in March.","Es en marzo.","month: in"],
+  ["It's on March 3rd.","Es el 3 de marzo.","month + day: on"],
+  ["What's the date today?","¿Qué fecha es hoy?",""],
+  ["It's June 15th.","Es 15 de junio.",""],
+  ["What date would you like?","¿Qué fecha le gustaría?","for a reservation"],
+  ["From July 1st to July 5th.","Del 1 al 5 de julio.",""]]}
+ ],
+ vocab:[
+ {h:"The months · Los meses", tight:true, words:[
+  ["January","enero"],["February","febrero"],["March","marzo"],["April","abril"],["May","mayo"],["June","junio"],["July","julio"],["August","agosto"],["September","septiembre"],["October","octubre"],["November","noviembre"],["December","diciembre"]]},
+ {h:"Dates · Números para las fechas", tight:true, words:[
+  ["first","1st · primero"],["second","2nd · 2"],["third","3rd · 3"],["fourth","4th · 4"],["fifth","5th · 5"],["sixth","6th · 6"],["seventh","7th · 7"],["eighth","8th · 8"],["ninth","9th · 9"],["tenth","10th · 10"],["eleventh","11th · 11"],["twelfth","12th · 12"],["thirteenth","13th · 13"],["fifteenth","15th · 15"],["twentieth","20th · 20"],["twenty-first","21st · 21"],["twenty-second","22nd · 22"],["twenty-third","23rd · 23"],["thirtieth","30th · 30"],["thirty-first","31st · 31"]]},
+ {h:"Special days · Días especiales", words:[
+  ["birthday","cumpleaños","Happy birthday!"],
+  ["anniversary","aniversario","It's our anniversary."],
+  ["holiday","día festivo","Is today a holiday?"],
+  ["Day of the Dead","Día de Muertos","Day of the Dead is on November 1st and 2nd."],
+  ["the Night of the Radishes","la Noche de Rábanos","It's on December 23rd."],
+  ["Christmas Eve","Nochebuena","Christmas Eve is December 24th."],
+  ["Christmas","Navidad","Christmas is on December 25th."],
+  ["New Year's Eve","la noche de Año Nuevo","New Year's Eve is December 31st."]]},
+ {h:"The year · El año", words:[
+  ["the year","el año","It's a good year."],
+  ["this month","este mes","We're very busy this month."],
+  ["next month","el próximo mes","We're coming back next month."],
+  ["the rainy season","la temporada de lluvias","July is in the rainy season."],
+  ["the dry season","la temporada seca","January is in the dry season."],
+  ["high season","temporada alta","December is high season."]]}
+ ],
+ items:[
+ {t:"Happy Birthday!", scene:"El mesero descubre que hay un cumpleaños.",
+  lines:[["w","Are you celebrating something tonight?","¿Celebran algo hoy en la noche?"],
+         ["g","Yes! It's my wife's birthday.","¡Sí! Es el cumpleaños de mi esposa."],
+         ["w","Happy birthday! My birthday is in March too.","¡Feliz cumpleaños! El mío también es en marzo."],
+         ["g","Really? What day?","¿De verdad? ¿Qué día?"],
+         ["w","March twenty-first, the first day of spring.","El veintiuno de marzo, el primer día de la primavera."],
+         ["g","That's next week! Happy birthday to you too!","¡Es la próxima semana! ¡Feliz cumpleaños a usted también!"]]},
+ {t:"A Table for November", scene:"Una clienta reserva para Día de Muertos.",
+  lines:[["g","Hello. I'd like a reservation for November, please.","Hola. Quisiera una reservación para noviembre, por favor."],
+         ["w","Of course. What date would you like?","Claro. ¿Qué fecha le gustaría?"],
+         ["g","November first. Are you open for Day of the Dead?","El primero de noviembre. ¿Abren en Día de Muertos?"],
+         ["w","Yes, we are, but we're full on the first. Is November second okay?","Sí, pero el primero estamos llenos. ¿Está bien el dos de noviembre?"],
+         ["g","Yes, the second is fine. There are six of us.","Sí, el dos está bien. Somos seis."],
+         ["w","November second, six people. Thank you!","Dos de noviembre, seis personas. ¡Gracias!"]]},
+ {t:"May 10th or October 5th?", scene:"Un cliente de Estados Unidos escribió 5/10 en un correo.",
+  lines:[["w","Hello, Mr. Wilson. Is your reservation for October fifth?","Hola, señor Wilson. ¿Su reservación es para el cinco de octubre?"],
+         ["g","October? No, it's for May.","¿Octubre? No, es para mayo."],
+         ["w","Oh! Your email says five, ten.","¡Ah! Su correo dice cinco, diez."],
+         ["g","Yes. In the United States, we write the month first.","Sí. En Estados Unidos escribimos primero el mes."],
+         ["w","I see. So it's May tenth?","Ya entiendo. ¿Entonces es el diez de mayo?"],
+         ["g","Exactly. May tenth, for three people.","Exacto. El diez de mayo, para tres personas."],
+         ["w","Perfect. That's Mother's Day in Mexico, so we'll be busy!","Perfecto. Es el Día de las Madres en México, ¡así que habrá mucha gente!"]]},
+ {t:"When Is the Guelaguetza?", scene:"Una turista quiere regresar a Oaxaca.",
+  lines:[["g","We love Oaxaca! When is the best time to come back?","¡Nos encanta Oaxaca! ¿Cuándo es la mejor época para regresar?"],
+         ["w","Do you like music and dancing?","¿Les gustan la música y el baile?"],
+         ["g","Yes, very much.","Sí, mucho."],
+         ["w","Then come in July, for the Guelaguetza.","Entonces vengan en julio, a la Guelaguetza."],
+         ["g","Does it rain in July?","¿Llueve en julio?"],
+         ["w","Yes, a little, usually in the afternoon. December is dry, but cooler.","Sí, un poco, casi siempre en la tarde. Diciembre es seco, pero más fresco."],
+         ["g","A little rain is okay. See you in July!","Un poco de lluvia está bien. ¡Nos vemos en julio!"]]},
+ {t:"Listen: What's the Date?", label:"Listen", tip:"Listen and choose the date. / Escucha y escoge la fecha.", doneMsg:"You can understand dates. / Ya entiendes las fechas.", quiz:[
+  {q:"When is the reservation?", h:"¿Para cuándo es la reservación?", say:"A table for four on June third, please.", opts:["June 3rd","July 3rd","June 13th"], r:0},
+  {q:"When is the birthday?", h:"¿Cuándo es el cumpleaños?", say:"My birthday is on August twentieth.", opts:["April 20th","August 12th","August 20th"], r:2},
+  {q:"When is the anniversary?", h:"¿Cuándo es el aniversario?", say:"Our anniversary is on July first.", opts:["June 1st","July 1st","July 3rd"], r:1},
+  {q:"When is the party?", h:"¿Cuándo es la fiesta?", say:"The party is on December fifteenth.", opts:["December 15th","December 5th","December 50th"], r:0},
+  {q:"When are they in Oaxaca?", h:"¿Cuándo están en Oaxaca?", say:"We're here from March second to March ninth.", opts:["March 2nd–5th","March 2nd–9th","May 2nd–9th"], r:1},
+  {q:"What year?", h:"¿Qué año?", say:"We got married in twenty nineteen.", opts:["2009","2019","2090"], r:1}]},
+ {t:"Write the Date", label:"Practice", tip:"Write the month or the number. / Escribe el mes o el número.", doneMsg:"You can write dates in English. / Ya sabes escribir fechas en inglés.", quiz:[
+  {q:"A guest from the U.S. writes 7/4. What month is it?", h:"Un cliente de Estados Unidos escribe 7/4. ¿Qué mes es?", type:["July"]},
+  {q:"A guest from the U.S. writes 3/12. What month is it?", h:"Un cliente de Estados Unidos escribe 3/12. ¿Qué mes es?", type:["March"]},
+  {q:"Day of the Dead is in ___.", h:"El Día de Muertos es en…", type:["November"]},
+  {q:"Christmas is on December ___.", h:"Escribe el número, como 10th.", type:["25th","25","twenty-fifth"]},
+  {q:"June, July, ___, September", h:"Escribe el mes que falta.", type:["August"]},
+  {q:"The first month of the year is ___.", h:"El primer mes del año es…", type:["January"]},
+  {q:"15 de septiembre = September ___", h:"Escribe el número, como 10th.", type:["15th","15","fifteenth"]}]},
+ {t:"Check: Months and Dates", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["enero","¿Cómo se dice?",["June","January","July"],1],
+  ["My birthday is ___ April.","Mi cumpleaños es en abril.",["in","on","at"],0],
+  ["The party is ___ April 9th.","La fiesta es el 9 de abril.",["in","on","at"],1],
+  ["3rd","¿Cómo se dice?",["three","thirteenth","third"],2],
+  ["10 de mayo","¿Cómo se dice?",["May tenth","May ten of","Ten the May"],0],
+  ["2027","¿Cómo se dice el año?",["twenty twenty-seven","two zero two seven","twenty hundred seven"],0],
+  ["You take a reservation from the U.S. The note says 6/8. You ask:","Una reservación de Estados Unidos dice 6/8. Preguntas:",["Is that June 8th?","Is that six or eight people?","Is that for eight pesos?"],0],
+  {q:"Write the word: 1st", h:"Escribe la palabra en inglés.", type:["first"]},
+  {q:"Write the month: diciembre", h:"Escribe el mes en inglés.", type:["December"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=5"></script>
+</body>
+</html>

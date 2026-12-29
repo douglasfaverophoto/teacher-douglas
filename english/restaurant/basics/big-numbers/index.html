@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 2: tens, hundreds and thousands, with Spanish help, dialogues and listening.">
+<title>Basics 2 · Big Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=5">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsBigNumbers", short:"Basics 2 Big Numbers", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 2 of 5",
+ title:"Big <span>numbers</span>",
+ sub:"From 20 to 1,000 and more, and how to hear fifteen or fifty. / Del 20 al 1,000 y más, y cómo distinguir 15 y 50.",
+ prevPage:{href:"/english/restaurant/basics/numbers/#6", t:"Lesson 1 · Check"},
+ nextPage:{href:"/english/restaurant/basics/pesos/", t:"Lesson 3 · How Much Is It?"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"¿15 o 50? · -teen y -ty", html:`<p>Es el error más común, también para los clientes. Escucha dónde va la fuerza:</p><ul><li>13–19: fuerza al final. fif‑<b>TEEN</b> (15)</li><li>30–90: fuerza al principio. <b>FIF</b>-ty (50)</li></ul><p>Si no estás seguro, repite los números uno por uno: <b>Fifteen? One, five?</b></p>`},
+ {h:"Cómo formar los números grandes", html:`<ul><li>Entre la decena y la unidad va un guion: <b>twenty-one</b>, <b>forty-five</b>.</li><li><b>Forty</b> (40) se escribe sin «u», aunque four sí la lleva.</li><li>«Cientos» no lleva -s: <b>two hundred</b>, no «two hundreds».</li><li>El «and» es opcional: <b>one hundred and twenty</b> = <b>one hundred twenty</b>.</li><li>Muchos clientes de Estados Unidos dicen 1,500 como <b>fifteen hundred</b> (quince cientos). Es lo mismo que <b>one thousand five hundred</b>.</li></ul>`}
+ ],
+ grammar:[
+ {h:"Building numbers · Formar números", words:[
+  ["twenty-one","21 · veintiuno","twenty + one"],
+  ["thirty-five","35 · treinta y cinco","thirty + five"],
+  ["ninety-nine","99 · noventa y nueve","ninety + nine"],
+  ["one hundred and twenty","120 · ciento veinte",""],
+  ["two hundred and fifty","250 · doscientos cincuenta",""],
+  ["six hundred and eighty-five","685 · seiscientos ochenta y cinco",""],
+  ["one thousand two hundred","1,200 · mil doscientos",""],
+  ["one thousand five hundred","1,500 · mil quinientos",""]]},
+ {h:"Not sure? · ¿No estás seguro?", words:[
+  ["Sorry, fifteen or fifty?","Perdón, ¿quince o cincuenta?",""],
+  ["Can you say that again, please?","¿Me lo puede repetir, por favor?",""],
+  ["Can you write it down, please?","¿Me lo puede escribir, por favor?",""],
+  ["One five, or five zero?","¿Uno cinco, o cinco cero?",""]]}
+ ],
+ vocab:[
+ {h:"Tens · Las decenas", tight:true, words:[
+  ["ten","10 · diez"],["twenty","20 · veinte"],["thirty","30 · treinta"],["forty","40 · cuarenta"],["fifty","50 · cincuenta"],["sixty","60 · sesenta"],["seventy","70 · setenta"],["eighty","80 · ochenta"],["ninety","90 · noventa"]]},
+ {h:"Hear the difference · Escucha la diferencia", tight:true, words:[
+  ["thirteen","13"],["thirty","30"],["fourteen","14"],["forty","40"],["fifteen","15"],["fifty","50"],["sixteen","16"],["sixty","60"],["seventeen","17"],["seventy","70"],["eighteen","18"],["eighty","80"],["nineteen","19"],["ninety","90"]]},
+ {h:"Hundreds and thousands · Cientos y miles", tight:true, words:[
+  ["one hundred","100 · cien"],["two hundred","200 · doscientos"],["three hundred","300 · trescientos"],["four hundred","400 · cuatrocientos"],["five hundred","500 · quinientos"],["six hundred","600 · seiscientos"],["seven hundred","700 · setecientos"],["eight hundred","800 · ochocientos"],["nine hundred","900 · novecientos"],["one thousand","1,000 · mil"],["two thousand","2,000 · dos mil"],["ten thousand","10,000 · diez mil"]]},
+ {h:"Using big numbers · Usar números grandes", words:[
+  ["minutes","minutos","It takes twenty-five minutes."],
+  ["percent","por ciento","The tip is fifteen percent."],
+  ["grams","gramos","The steak is three hundred grams."],
+  ["years old","años (de edad)","The house is ninety years old."],
+  ["about","más o menos","About forty minutes."],
+  ["more than","más de","More than one hundred people."]]}
+ ],
+ items:[
+ {t:"Fifteen or Fifty?", scene:"No hay mesas. La clienta no escucha bien el número.",
+  lines:[["g","Hello. How long is the wait?","Hola. ¿Cuánto hay que esperar?"],
+         ["w","About fifteen minutes.","Unos quince minutos."],
+         ["g","Fifty minutes? That's a long time!","¿Cincuenta minutos? ¡Es mucho tiempo!"],
+         ["w","No, no. Fifteen. One, five.","No, no. Quince. Uno, cinco."],
+         ["g","Oh, fifteen! That's fine. We can wait.","¡Ah, quince! Está bien. Podemos esperar."]]},
+ {t:"A Big Group", scene:"Una clienta planea una cena para muchas personas.",
+  lines:[["g","Hi. I'm planning a big dinner. How many people can sit upstairs?","Hola. Estoy planeando una cena grande. ¿Cuántas personas caben arriba?"],
+         ["w","Sixty people. How many are in your group?","Sesenta personas. ¿Cuántos son en su grupo?"],
+         ["g","Forty-five: thirty-eight adults and seven children.","Cuarenta y cinco: treinta y ocho adultos y siete niños."],
+         ["w","Perfect. We can use nine tables of five.","Perfecto. Podemos usar nueve mesas de cinco."],
+         ["g","Great. Can I call you tomorrow?","Muy bien. ¿Le puedo llamar mañana?"],
+         ["w","Of course. We'll save the space for forty-five people.","Por supuesto. Apartamos el lugar para cuarenta y cinco personas."]]},
+ {t:"How Big Is the Steak?", scene:"Un cliente pregunta por la carne.",
+  lines:[["g","How big is the steak?","¿De qué tamaño es la carne?"],
+         ["w","It's three hundred and fifty grams.","Es de trescientos cincuenta gramos."],
+         ["g","That's big! Do you have a small one?","¡Es grande! ¿Tiene una chica?"],
+         ["w","Yes. The small one is two hundred grams.","Sí. La chica es de doscientos gramos."],
+         ["g","Two hundred is perfect. How long does it take?","Doscientos es perfecto. ¿Cuánto tarda?"],
+         ["w","About twenty-five minutes.","Unos veinticinco minutos."]]},
+ {t:"How Old Is It?", scene:"Un turista pregunta por Santo Domingo y Monte Albán.",
+  lines:[["g","The church is beautiful. How old is Santo Domingo?","La iglesia es hermosa. ¿Cuántos años tiene Santo Domingo?"],
+         ["w","It's more than four hundred years old.","Tiene más de cuatrocientos años."],
+         ["g","Wow! And Monte Albán? Is it older?","¡Guau! ¿Y Monte Albán? ¿Es más antiguo?"],
+         ["w","Yes, much older. It's about two thousand five hundred years old.","Sí, mucho más. Tiene unos dos mil quinientos años."],
+         ["g","Two thousand five hundred! We're going there tomorrow.","¡Dos mil quinientos! Vamos mañana."]]},
+ {t:"Listen: -teen or -ty?", label:"Listen", tip:"Listen and choose the number. / Escucha y escoge el número.", doneMsg:"You can hear the difference. / Ya escuchas la diferencia.", quiz:[
+  {q:"Which number?", h:"¿Qué número escuchas?", say:"fifteen", opts:["15","50"], r:0},
+  {q:"Which number?", h:"¿Qué número escuchas?", say:"thirty", opts:["13","30"], r:1},
+  {q:"How many minutes?", h:"¿Cuántos minutos?", say:"It takes forty minutes.", opts:["14","40"], r:1},
+  {q:"How many people?", h:"¿Cuántas personas?", say:"We have a party of eighteen.", opts:["18","80"], r:0},
+  {q:"Which table?", h:"¿Qué mesa?", say:"This is for table sixteen.", opts:["16","60"], r:0},
+  {q:"How many people?", h:"¿Cuántas personas?", say:"There are seventy people upstairs.", opts:["17","70"], r:1}]},
+ {t:"Listen: Write the Number", label:"Listen", tip:"Listen and write the number (like 250). / Escucha y escribe el número (por ejemplo, 250).", doneMsg:"You can hear big numbers. / Ya entiendes los números grandes.", quiz:[
+  {q:"Write the number.", h:"Escribe el número.", say:"forty-two", type:["42","forty-two"]},
+  {q:"Write the number.", h:"Escribe el número.", say:"eighty-seven", type:["87","eighty-seven"]},
+  {q:"Write the number.", h:"Escribe el número.", say:"one hundred and sixty", type:["160","one hundred sixty"]},
+  {q:"Write the number.", h:"Escribe el número.", say:"three hundred and fifteen", type:["315","three hundred fifteen"]},
+  {q:"Write the number.", h:"Escribe el número.", say:"nine hundred and ninety", type:["990","nine hundred ninety"]},
+  {q:"Write the number.", h:"Escribe el número.", say:"one thousand two hundred and fifty", type:["1,250","one thousand two hundred fifty"]},
+  {q:"Write the number.", h:"Así lo dicen muchos clientes de Estados Unidos.", say:"fifteen hundred", type:["1,500","fifteen hundred","one thousand five hundred"]}]},
+ {t:"Check: Big Numbers", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["40","¿Cómo se escribe?",["fourty","forty","fourteen"],1],
+  ["200","¿Cómo se dice?",["two hundreds","two hundred","twenty hundred"],1],
+  ["365","¿Cómo se dice?",["three hundred and sixty-five","three hundred and fifty-six","three hundred and sixteen-five"],0],
+  ["Fifteen hundred =","¿Qué número es?",["150","1,500","15,000"],1],
+  ["No entendiste el número. What do you say?","¿Qué dices?",["Can you say that again, please?","How many are you again?","Repeat!"],0],
+  ["The church is four hundred years ___.","La iglesia tiene cuatrocientos años.",["old","age","big"],0],
+  {q:"Write the word: 50", h:"Escribe la palabra en inglés.", type:["fifty"]},
+  {q:"Write the words: 75", h:"Escribe las palabras en inglés.", type:["seventy-five"]},
+  {q:"38 adults + 7 children = ___ people", h:"Escribe el número.", type:["45","forty-five"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=5"></script>
+</body>
+</html>

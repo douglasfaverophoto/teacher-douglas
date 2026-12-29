@@ -5,6 +5,9 @@
 // Optional: vocab:[{h, words:[[english, spanish, example?]]}] shows tap-to-hear word lists above the list,
 //   and an item {t, quiz:[[question, help, [options…], rightIndex]], img?} is a multiple-choice check (img = HTML/SVG shown above).
 // grammar:[{h, words:[[english, spanish, note?]]}] shows grammar patterns the same way, under its own heading.
+// notes:[{h, html}] shows short explanations (in Spanish) above the grammar. A word list with tight:true uses narrow columns.
+// A quiz question can also be an object: {q, h, opts, r, say?} or, for a typed answer, {q, h, type:[answer, other accepted answers…], say?}.
+//   say = text the student hears but doesn't see (Listen / Slow buttons). The item can set its own label, tip and doneMsg.
 // An item can set its own roles:{w:{…}, g:{…}} (e.g. Captain and New waiter); the colours stay waiter = w, guest = g.
 (function(){
 const D=window.DIALOGUES, IT=D.items;
@@ -13,7 +16,8 @@ const UI=Object.assign({
   name:"What is your name? ¿Cómo te llamas?", namePh:"Name / Nombre", nameNote:"Teacher Douglas ve tu nombre y tu progreso.",
   hello:"Hello", change:"Cambiar nombre", all:"← All dialogues / Todos los diálogos", dialog:"Dialogue",
   open:"Start", done:"Done ✓", lines:n=>`${n} lines · ${n} líneas`, qs:n=>`${n} questions · ${n} preguntas`,
-  vocab:"Vocabulary · Vocabulario", grammar:"Grammar · Gramática", vocabTip:"Tap a word to hear it. / Toca una palabra para escucharla.", quiz:"Check",
+  vocab:"Vocabulary · Vocabulario", grammar:"Grammar · Gramática", vocabTip:"Tap a word to hear it. / Toca una palabra para escucharla.", quiz:"Check", notes:"In Spanish · Explicación en español",
+  hear:"▶ Listen / Escuchar", slow:"Slow / Lento", typePh:"Your answer / Tu respuesta", typeOk:"OK", showAns:"Show the answer / Ver la respuesta", noVoice:"Your browser has no voice. Read this: / Tu navegador no tiene voz. Lee esto:",
   quizTip:"Choose the right answer. / Escoge la respuesta correcta.", quizLeft:n=>`${n} to go · faltan ${n}`, quizRight:"All right! / ¡Todo bien!", quizMsg:"You know the words for this lesson. / Ya sabes las palabras de esta lección.",
   order:"Put the dialogue in order. / Pon el diálogo en orden.", orderTip:"Drag a line, or tap two lines to swap them. / Arrastra una línea, o toca dos para cambiarlas.",
   check:"Check / Revisar", again:n=>`${n} line${n===1?" is":"s are"} in the right place. Move the others. / ${n} en su lugar. Mueve las otras.`,
@@ -87,29 +91,37 @@ function home(){
   window.scrollTo(0,0);
 }
 
-function say(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(!voice)pickVoice();
-  if(voice)u.voice=voice;u.lang=voice?voice.lang:D.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
-function vocabHTML(){return groupHTML(D.grammar,UI.grammar,"gram")+groupHTML(D.vocab,UI.vocab,"")}
+function say(t,rate){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(!voice)pickVoice();
+  if(voice)u.voice=voice;u.lang=voice?voice.lang:D.lang;u.rate=rate||.8;speechSynthesis.speak(u)}catch(e){}}
+function notesHTML(){
+  if(!D.notes) return "";
+  return `<section class="vocabset notes"><h2 class="vh">${UI.notes}</h2>${D.notes.map((n,i)=>`<details class="vgroup" lang="es"${i===0?" open":""}><summary>${n.h}</summary><div class="notebody">${n.html}</div></details>`).join("")}</section>`;
+}
+function vocabHTML(){return notesHTML()+groupHTML(D.grammar,UI.grammar,"gram")+groupHTML(D.vocab,UI.vocab,"")}
 function groupHTML(G,head,cls){
   if(!G) return "";
   return `<section class="vocabset ${cls}"><h2 class="vh">${head}</h2>${canSpeak?`<p class="tip">${UI.vocabTip}</p>`:""}
-  ${G.map((g,gi)=>`<details class="vgroup"${gi===0?" open":""}><summary>${g.h}</summary><ul class="words">
+  ${G.map((g,gi)=>`<details class="vgroup"${gi===0?" open":""}><summary>${g.h}</summary><ul class="words${g.tight?" tight":""}">
     ${g.words.map(([en,es,ex])=>`<li><button class="word" type="button" data-say="${esc(en+(ex?". "+ex:""))}"><b>${en}</b><span class="es">${es}</span>${ex?`<i>${ex}</i>`:""}</button></li>`).join("")}
   </ul></details>`).join("")}</section>`;
 }
 // Options in a new random order each time, so the right answer isn't always in the same place.
 const mixOpts=n=>{const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const asQ=x=>Array.isArray(x)?{q:x[0],h:x[1],opts:x[2],r:x[3]}:x;
+// Typed answers: ignore capitals, $, commas, hyphens, "and" and the word pesos, so "$1,150" = "1150 pesos" and "forty-five" = "Forty five".
+const plain=t=>String(t).toLowerCase().replace(/[$,.!?¿¡]/g,"").replace(/-/g," ").replace(/\b(pesos?|and)\b/g," ").replace(/\s+/g," ").trim();
 function showQuiz(i){
-  const d=IT[i], solved=done.includes(i), got=new Set();
+  const d=IT[i], QS=d.quiz.map(asQ), solved=done.includes(i), got=new Set();
   const P=i>0?{t:IT[i-1].t,go:i-1}:D.prevPage, N=i+1<IT.length?{t:IT[i+1].t,go:i+1}:D.nextPage;
   const navBtn=(x,cls,label)=>x?(x.href?`<a class="dn ${cls}" href="${x.href}">${label}<small>${x.t}</small></a>`:
     `<button class="dn ${cls}" data-go="${x.go}">${label}<small>${x.t}</small></button>`):`<span class="dn ${cls} off"></span>`;
   const dnav=`<nav class="dnav" aria-label="Dialogues">${navBtn(P,"p",UI.prev)}<button class="dn all" data-home>${UI.allShort}</button>${navBtn(N,"n",UI.nextNav)}</nav>`;
   app.innerHTML=`<button class="back" id="back">${UI.all}</button>${dnav}
-  <article class="slip"><div class="sliphead"><span class="mono">${UI.quiz} · ${D.level}</span><span class="mono">${UI.qs(d.quiz.length)}</span></div>
-    <h2>${d.t}</h2>${d.img?`<figure class="qimg">${d.img}</figure>`:""}<p class="order">${UI.quizTip}</p>
-    <div class="section">${d.quiz.map(([q,h,opts,r],qi)=>`<div class="q" data-q="${qi}"><p>${q}${h?`<small>${h}</small>`:""}</p>
-      <div class="opts">${mixOpts(opts.length).map(oi=>`<button class="opt${solved&&oi===r?" right":""}" type="button" data-o="${oi}"${solved?" disabled":""}>${opts[oi]}</button>`).join("")}</div></div>`).join("")}</div>
+  <article class="slip"><div class="sliphead"><span class="mono">${d.label||UI.quiz} · ${D.level}</span><span class="mono">${UI.qs(d.quiz.length)}</span></div>
+    <h2>${d.t}</h2>${d.img?`<figure class="qimg">${d.img}</figure>`:""}<p class="order">${d.tip||UI.quizTip}</p>
+    <div class="section">${QS.map(({q,h,opts,r,say:sy,type},qi)=>`<div class="q" data-q="${qi}"><p>${q}${h?`<small>${h}</small>`:""}</p>
+      ${sy?(canSpeak?`<div class="hear"><button class="listen" type="button" data-rate=".8">${UI.hear}</button><button class="listen" type="button" data-rate=".5">${UI.slow}</button></div>`:`<p class="novoice">${UI.noVoice} <b>${esc(sy)}</b></p>`):""}
+      ${type?`<form class="typed${solved?" right":""}"><input aria-label="${UI.typePh}" placeholder="${UI.typePh}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"${/^[\d$,]+$/.test(type[0])?' inputmode="numeric"':""}${solved?` value="${esc(type[0])}" disabled`:""}><button class="secondary" type="submit"${solved?" disabled":""}>${UI.typeOk}</button></form>`:`<div class="opts">${mixOpts(opts.length).map(oi=>`<button class="opt${solved&&oi===r?" right":""}" type="button" data-o="${oi}"${solved?" disabled":""}>${opts[oi]}</button>`).join("")}</div>`}</div>`).join("")}</div>
     <p class="fb" id="fb" aria-live="polite"></p><div id="after"></div></article>${dnav}`;
   document.getElementById("back").onclick=home;
   app.querySelectorAll(".dnav [data-go]").forEach(b=>b.onclick=()=>show(+b.dataset.go));
@@ -118,17 +130,30 @@ function showQuiz(i){
   const finish=fresh=>{
     if(fresh&&!done.includes(i)){done.push(i);put(KEY,done);report(i,"Finished")}
     const next=i+1<IT.length||!!D.nextPage; fb.textContent="";
-    document.getElementById("after").innerHTML=`<section class="unlock" aria-live="polite"><h3>${UI.quizRight}</h3><p>${UI.quizMsg}</p>
+    document.getElementById("after").innerHTML=`<section class="unlock" aria-live="polite"><h3>${UI.quizRight}</h3><p>${d.doneMsg||UI.quizMsg}</p>
       <div class="btns">${next?`<button class="primary" id="nx">${UI.next}</button>`:""}<button class="secondary" id="bk">${UI.back}</button></div></section>`;
     const nx=document.getElementById("nx"); if(nx) nx.onclick=()=>{if(i+1<IT.length) show(i+1); else location.href=D.nextPage.href};
     document.getElementById("bk").onclick=home;
     if(fresh) document.getElementById("after").scrollIntoView({behavior:"smooth",block:"nearest"});
   };
+  app.querySelectorAll(".q").forEach(qd=>qd.querySelectorAll(".hear .listen").forEach(b=>b.onclick=()=>say(QS[+qd.dataset.q].say,+b.dataset.rate)));
   if(solved){finish(false);window.scrollTo(0,0);return}
-  app.querySelectorAll(".q").forEach(qd=>{const qi=+qd.dataset.q, r=d.quiz[qi][3];
+  const gotOne=qi=>{got.add(qi);const left=QS.length-got.size; if(!left) finish(true); else{fb.textContent=UI.quizLeft(left);fb.className="fb ok"}};
+  app.querySelectorAll(".q").forEach(qd=>{const qi=+qd.dataset.q, {r,type}=QS[qi];
+    if(type){
+      const f=qd.querySelector("form"), inp=f.querySelector("input"); let misses=0;
+      const close=()=>{inp.value=type[0];inp.disabled=true;f.querySelector("button").disabled=true;f.classList.remove("wrong");
+        const a=qd.querySelector(".showans"); if(a) a.remove(); gotOne(qi)};
+      inp.oninput=()=>f.classList.remove("wrong");
+      f.onsubmit=ev=>{ev.preventDefault(); if(!inp.value.trim()) return;
+        if(type.some(x=>plain(x)===plain(inp.value))){f.classList.add("right");close();return}
+        f.classList.add("wrong"); inp.select();
+        if(++misses===2){const a=document.createElement("button");a.type="button";a.className="toggle showans";a.textContent=UI.showAns;a.onclick=close;qd.appendChild(a)}
+      };
+      return;
+    }
     qd.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-      if(+b.dataset.o===r){qd.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");got.add(qi);
-        const left=d.quiz.length-got.size; if(!left) finish(true); else{fb.textContent=UI.quizLeft(left);fb.className="fb ok"}}
+      if(+b.dataset.o===r){qd.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("right");gotOne(qi)}
       else{b.classList.add("wrong");b.disabled=true}
     })});
   window.scrollTo(0,0);

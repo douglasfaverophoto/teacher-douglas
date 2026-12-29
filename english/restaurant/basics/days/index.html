@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 4: the days of the week, with Spanish help, dialogues and listening.">
+<title>Basics 4 · Days of the Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=5">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsDays", short:"Basics 4 Days", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 4 of 5",
+ title:"Days of the <span>week</span>",
+ sub:"Open and closed days, reservations and your schedule. / Días abiertos y cerrados, reservaciones y tu horario.",
+ prevPage:{href:"/english/restaurant/basics/pesos/#7", t:"Lesson 3 · Check"},
+ nextPage:{href:"/english/restaurant/basics/months/", t:"Lesson 5 · Months and Dates"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Los días en inglés", html:`<ul><li>Los días siempre llevan <b>mayúscula</b>: Monday, Friday.</li><li><b>Wednesday</b> se dice más o menos «UENS-dei». La primera «d» no suena.</li><li><b>Tuesday</b> (martes) y <b>Thursday</b> (jueves) se confunden mucho. Si tienes duda, pregunta: «Thursday, the day after Wednesday?»</li><li>En los calendarios de Estados Unidos, la semana empieza en domingo.</li></ul>`},
+ {h:"El lunes, los lunes · on", html:`<ul><li><b>on Monday</b> = el lunes (un solo día)</li><li><b>on Mondays</b> = los lunes (cada semana)</li><li><b>from</b> Tuesday <b>to</b> Sunday = de martes a domingo</li></ul><p>Con <b>today</b>, <b>tomorrow</b> y <b>this Friday</b> no se usa «on»: See you tomorrow. See you this Friday.</p>`}
+ ],
+ grammar:[
+ {h:"Open or closed? · ¿Abierto o cerrado?", words:[
+  ["Are you open on Sundays?","¿Abren los domingos?",""],
+  ["Yes, we are.","Sí.",""],
+  ["Are you open on Mondays?","¿Abren los lunes?",""],
+  ["No, we're closed on Mondays.","No, cerramos los lunes.",""],
+  ["We're open from Tuesday to Sunday.","Abrimos de martes a domingo.",""],
+  ["We're open every day.","Abrimos todos los días.",""]]},
+ {h:"What day…? · ¿Qué día…?", words:[
+  ["What day is it today?","¿Qué día es hoy?",""],
+  ["It's Thursday.","Es jueves.",""],
+  ["What day is your reservation?","¿Qué día es su reservación?",""],
+  ["It's on Friday.","Es el viernes.",""],
+  ["What days do you work?","¿Qué días trabajas?",""],
+  ["I work from Wednesday to Sunday.","Trabajo de miércoles a domingo.",""]]}
+ ],
+ vocab:[
+ {h:"The days · Los días", tight:true, words:[
+  ["Monday","lunes"],["Tuesday","martes"],["Wednesday","miércoles"],["Thursday","jueves"],["Friday","viernes"],["Saturday","sábado"],["Sunday","domingo"]]},
+ {h:"Today, tomorrow · Hoy, mañana", words:[
+  ["today","hoy","Today is Tuesday."],
+  ["tomorrow","mañana","See you tomorrow!"],
+  ["yesterday","ayer","Yesterday was Monday."],
+  ["tonight","hoy en la noche","A table for tonight, please."],
+  ["the day after tomorrow","pasado mañana","We leave the day after tomorrow."],
+  ["this week","esta semana","We're very busy this week."],
+  ["next week","la próxima semana","Come back next week."],
+  ["the weekend","el fin de semana","We have music on the weekend."],
+  ["every day","todos los días","We make tortillas every day."]]},
+ {h:"Parts of the day · Partes del día", words:[
+  ["in the morning","en la mañana","I work in the morning."],
+  ["in the afternoon","en la tarde","It's quiet in the afternoon."],
+  ["in the evening","en la tarde-noche (desde las 6, más o menos)","We're busy in the evening."],
+  ["at night","en la noche","It's cold at night."],
+  ["on Friday night","el viernes en la noche","We're full on Friday night."]]},
+ {h:"At work · En el trabajo", words:[
+  ["open","abierto","We're open today."],
+  ["closed","cerrado","Sorry, we're closed."],
+  ["a day off","un día de descanso","Monday is my day off."],
+  ["busy","con mucha gente / ocupado","Saturdays are very busy."],
+  ["quiet","tranquilo","Tuesdays are quiet."],
+  ["full","lleno","Sorry, we're full on Saturday."],
+  ["the special","el especial del día","Today's special is fish."]]}
+ ],
+ items:[
+ {t:"Are You Open on Mondays?", scene:"Un cliente llama por teléfono.",
+  lines:[["w","Casa Jacaranda, good morning.","Casa Jacaranda, buenos días."],
+         ["g","Hello. Are you open on Mondays?","Hola. ¿Abren los lunes?"],
+         ["w","No, I'm sorry. We're closed on Mondays.","No, lo siento. Los lunes cerramos."],
+         ["g","What days are you open?","¿Qué días abren?"],
+         ["w","From Tuesday to Sunday.","De martes a domingo."],
+         ["g","Great. Can I have a table for two on Tuesday?","Muy bien. ¿Me da una mesa para dos el martes?"],
+         ["w","Of course. See you on Tuesday!","Por supuesto. ¡Nos vemos el martes!"]]},
+ {t:"What's the Special Today?", scene:"Una clienta pregunta por el especial del día.",
+  lines:[["g","What's the special today?","¿Cuál es el especial de hoy?"],
+         ["w","Today is Friday, so it's grilled fish.","Hoy es viernes, así que es pescado a la parrilla."],
+         ["g","And tomorrow?","¿Y mañana?"],
+         ["w","On Saturdays, we have black mole.","Los sábados tenemos mole negro."],
+         ["g","I love mole! Can we come back tomorrow?","¡Me encanta el mole! ¿Podemos regresar mañana?"],
+         ["w","Yes, but Saturdays are busy. Would you like a reservation?","Sí, pero los sábados hay mucha gente. ¿Quiere una reservación?"],
+         ["g","Yes, please. For two people, tomorrow night.","Sí, por favor. Para dos personas, mañana en la noche."]]},
+ {t:"What Days Do You Work?", roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"New waiter",es:"Mesera nueva"}}, scene:"Dos compañeros hablan de su horario.",
+  lines:[["w","Hi! Is this your first week?","¡Hola! ¿Es tu primera semana?"],
+         ["g","Yes. I started yesterday, on Wednesday.","Sí. Empecé ayer, miércoles."],
+         ["w","What days do you work?","¿Qué días trabajas?"],
+         ["g","From Wednesday to Sunday. My days off are Monday and Tuesday.","De miércoles a domingo. Descanso lunes y martes."],
+         ["w","Me too! Are you ready for Saturday night?","¡Yo también! ¿Estás lista para el sábado en la noche?"],
+         ["g","Why? Is Saturday very busy?","¿Por qué? ¿Hay mucha gente el sábado?"],
+         ["w","Very busy! But Sunday evening is quiet.","¡Muchísima! Pero el domingo en la noche es tranquilo."]]},
+ {t:"Can We Change the Day?", scene:"Un cliente quiere cambiar su reservación.",
+  lines:[["g","Hi. I have a reservation for Thursday. Can I change the day?","Hola. Tengo una reservación para el jueves. ¿Puedo cambiar el día?"],
+         ["w","Of course. What's your name, please?","Claro. ¿Cuál es su nombre, por favor?"],
+         ["g","It's David Brown, for four people.","David Brown, para cuatro personas."],
+         ["w","Thank you. What day would you like?","Gracias. ¿Qué día le gustaría?"],
+         ["g","Saturday, please.","El sábado, por favor."],
+         ["w","I'm sorry, we're full on Saturday. Is Sunday okay?","Lo siento, el sábado estamos llenos. ¿Está bien el domingo?"],
+         ["g","Sunday is perfect. Thank you!","El domingo es perfecto. ¡Gracias!"],
+         ["w","So, not Thursday. Sunday, four people. See you then!","Entonces, ya no el jueves. Domingo, cuatro personas. ¡Nos vemos!"]]},
+ {t:"Listen: Which Day?", label:"Listen", tip:"Listen and choose the day. / Escucha y escoge el día.", doneMsg:"You can hear the days of the week. / Ya entiendes los días de la semana.", quiz:[
+  {q:"What day is the reservation?", h:"¿Qué día es la reservación?", say:"A table for two on Thursday, please.", opts:["Tuesday","Thursday","Saturday"], r:1},
+  {q:"What day is it today?", h:"¿Qué día es hoy?", say:"Today is Tuesday.", opts:["Tuesday","Thursday","Wednesday"], r:0},
+  {q:"When are they closed?", h:"¿Cuándo cierran?", say:"I'm sorry, we're closed on Sundays.", opts:["Mondays","Saturdays","Sundays"], r:2},
+  {q:"When is the music?", h:"¿Cuándo hay música?", say:"We have music from Friday to Sunday.", opts:["Friday and Sunday only","Friday, Saturday and Sunday","Every day"], r:1},
+  {q:"What day do they leave?", h:"¿Qué día se van?", say:"We leave on Wednesday morning.", opts:["Monday","Tuesday","Wednesday"], r:2},
+  {q:"What day is the reservation now?", h:"¿Qué día es la reservación ahora?", say:"Can we change our reservation from Friday to Saturday?", opts:["Friday","Saturday","Sunday"], r:1}]},
+ {t:"The Week at Casa Jacaranda", label:"Read", tip:"Read the board and choose. / Lee el pizarrón y escoge.", doneMsg:"You can talk about the week. / Ya puedes hablar de la semana.",
+  img:`<table class="board"><caption>CASA JACARANDA · THIS WEEK</caption><tbody><tr><th>Monday</th><td>Closed</td></tr><tr><th>Tuesday</th><td>Special: squash blossom soup</td></tr><tr><th>Wednesday</th><td>Special: yellow mole</td></tr><tr><th>Thursday</th><td>Special: chicken with rice</td></tr><tr><th>Friday</th><td>Special: grilled fish · Music</td></tr><tr><th>Saturday</th><td>Special: black mole · Music</td></tr><tr><th>Sunday</th><td>Special: barbacoa</td></tr></tbody></table>`, quiz:[
+  ["Is the restaurant open on Mondays?","¿Abre los lunes?",["Yes, it is.","No, it isn't.","Yes, on Monday night."],1],
+  ["What's the special on Wednesday?","¿Cuál es el especial del miércoles?",["Yellow mole","Black mole","Grilled fish"],0],
+  ["When is the grilled fish?","¿Cuándo hay pescado a la parrilla?",["On Thursday","On Friday","On Sunday"],1],
+  ["What days is there music?","¿Qué días hay música?",["On Friday and Saturday","From Tuesday to Sunday","On Sunday"],0],
+  ["Today is Saturday. What's the special tomorrow?","Hoy es sábado. ¿Cuál es el especial de mañana?",["Black mole","Squash blossom soup","Barbacoa"],2],
+  ["A guest wants soup. What do you say?","Un cliente quiere sopa. ¿Qué dices?",["Come back on Tuesday.","Come back on Monday.","Come back on Friday."],0]]},
+ {t:"Check: Days", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["jueves","¿Cómo se dice?",["Tuesday","Thursday","Wednesday"],1],
+  ["We're closed ___ Mondays.","Los lunes cerramos.",["in","at","on"],2],
+  ["We're open ___ Tuesday ___ Sunday.","Abrimos de martes a domingo.",["from … to","of … at","on … in"],0],
+  ["Today is Friday. Tomorrow is ___.","Hoy es viernes. Mañana es…",["Thursday","Saturday","Sunday"],1],
+  ["“A day off” is:","¿Qué es?",["un día de descanso","un día con mucha gente","un día de fiesta en el restaurante"],0],
+  ["See you ___!","¡Nos vemos mañana!",["on tomorrow","tomorrow","the tomorrow"],1],
+  {q:"Monday, Tuesday, ___, Thursday", h:"Escribe el día que falta.", type:["Wednesday"]},
+  {q:"Saturday and ___ are the weekend.", h:"El sábado y el domingo son el fin de semana.", type:["Sunday"]},
+  {q:"Yesterday was Monday. Today is ___.", h:"Ayer fue lunes. Hoy es…", type:["Tuesday"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=5"></script>
+</body>
+</html>

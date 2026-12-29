@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 3: How much is it? Prices in pesos, cash, change and tips, with Spanish help.">
+<title>Basics 3 · How Much Is It?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=5">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsPesos", short:"Basics 3 Pesos", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 3 of 5",
+ title:"How much <span>is it?</span>",
+ sub:"Prices in pesos, cash, change and the tip. / Precios en pesos, efectivo, cambio y propina.",
+ prevPage:{href:"/english/restaurant/basics/big-numbers/#7", t:"Lesson 2 · Check"},
+ nextPage:{href:"/english/restaurant/basics/days/", t:"Lesson 4 · Days of the Week"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"¿Cuánto cuesta? · How much", html:`<ul><li>Una cosa: <b>How much is</b> the soup? <b>It's</b> ninety pesos.</li><li>Dos o más: <b>How much are</b> the mangoes? <b>They're</b> forty pesos a kilo.</li></ul><p>También se dice <b>How much does it cost?</b> (una cosa) y <b>How much do they cost?</b> (dos o más).</p><p><b>How much</b> pregunta el precio. <b>How many</b> pregunta la cantidad: How many mangoes? Three.</p>`},
+ {h:"Pesos, no dólares", html:`<p>El signo <b>$</b> confunde a los turistas: piensan en dólares. Di siempre la palabra <b>pesos</b>: «It's three hundred <b>pesos</b>».</p><p>Pesos lleva -s con dos o más: one peso, twenty peso<b>s</b>. Pero un billete de 100 es a <b>one-hundred-peso bill</b>, sin -s.</p>`},
+ {h:"Bill, check, change", html:`<ul><li><b>Bill</b> es un billete. En Inglaterra, «the bill» también es la cuenta.</li><li><b>Check</b> es la cuenta en Estados Unidos.</li><li><b>Change</b> es el cambio que das y también las monedas: «Do you have change?» = ¿Tiene cambio?</li></ul>`}
+ ],
+ grammar:[
+ {h:"Asking the price · Preguntar el precio", words:[
+  ["How much is it?","¿Cuánto es? / ¿Cuánto cuesta?","one thing"],
+  ["It's eighty-five pesos.","Cuesta ochenta y cinco pesos.",""],
+  ["How much are they?","¿Cuánto cuestan?","two or more things"],
+  ["They're twenty pesos each.","Cuestan veinte pesos cada uno.",""],
+  ["How much does this cost?","¿Cuánto cuesta esto?",""],
+  ["How much is that in total?","¿Cuánto es en total?",""],
+  ["That's four hundred and sixty pesos.","Son cuatrocientos sesenta pesos.",""]]},
+ {h:"Paying · Pagar", words:[
+  ["Cash or card?","¿Efectivo o tarjeta?",""],
+  ["Can I pay in cash?","¿Puedo pagar en efectivo?",""],
+  ["Do you take cards?","¿Aceptan tarjetas?",""],
+  ["Do you have anything smaller?","¿Tiene un billete más chico?",""],
+  ["Do you have change for five hundred pesos?","¿Tiene cambio de quinientos pesos?",""],
+  ["Here's your change.","Aquí está su cambio.",""],
+  ["Keep the change.","Quédese con el cambio.",""],
+  ["The prices are in pesos, not dollars.","Los precios están en pesos, no en dólares.",""]]}
+ ],
+ vocab:[
+ {h:"Coins and bills · Monedas y billetes", words:[
+  ["a coin","una moneda","I need a coin."],
+  ["a bill","un billete","It's a new bill."],
+  ["a five-peso coin","una moneda de cinco",""],
+  ["a ten-peso coin","una moneda de diez",""],
+  ["a fifty-peso bill","un billete de cincuenta",""],
+  ["a one-hundred-peso bill","un billete de cien",""],
+  ["a two-hundred-peso bill","un billete de doscientos",""],
+  ["a five-hundred-peso bill","un billete de quinientos",""],
+  ["fifty cents","cincuenta centavos",""]]},
+ {h:"Money words · Palabras de dinero", words:[
+  ["cash","efectivo","Cash is fine."],
+  ["card","tarjeta","I'd like to pay by card."],
+  ["change","cambio","Here's your change."],
+  ["the check","la cuenta","The check, please."],
+  ["the tip","la propina","The tip is not included."],
+  ["a receipt","un recibo","Would you like a receipt?"],
+  ["the total","el total","The total is nine hundred pesos."],
+  ["the ATM","el cajero automático","Is there an ATM near here?"],
+  ["cheap","barato","It's very cheap."],
+  ["expensive","caro","It's a little expensive."]]},
+ {h:"At the market · En el mercado", words:[
+  ["each","cada uno","They're ten pesos each."],
+  ["a kilo","un kilo","Forty pesos a kilo."],
+  ["half a kilo","medio kilo","Half a kilo of cheese, please."],
+  ["a bag of","una bolsa de","A bag of chapulines, please."],
+  ["I'll take two.","Me llevo dos.",""],
+  ["I'm just looking.","Solo estoy viendo.",""],
+  ["Anything else?","¿Algo más?",""],
+  ["That's all, thank you.","Es todo, gracias.",""]]}
+ ],
+ items:[
+ {t:"How Much Are the Mangoes?", roles:{w:{name:"Seller",es:"Vendedora"}, g:{name:"Shopper",es:"Turista"}}, scene:"Una turista compra fruta en el mercado.",
+  lines:[["g","Good morning. How much are the mangoes?","Buenos días. ¿Cuánto cuestan los mangos?"],
+         ["w","They're forty pesos a kilo.","Cuestan cuarenta pesos el kilo."],
+         ["g","And how much is this pineapple?","¿Y cuánto cuesta esta piña?"],
+         ["w","It's thirty-five pesos.","Cuesta treinta y cinco pesos."],
+         ["g","I'll take one kilo of mangoes and the pineapple.","Me llevo un kilo de mangos y la piña."],
+         ["w","That's seventy-five pesos in total.","Son setenta y cinco pesos en total."],
+         ["g","Here's one hundred pesos.","Aquí tiene cien pesos."],
+         ["w","Thank you. And here's your change: twenty-five pesos.","Gracias. Y aquí está su cambio: veinticinco pesos."]]},
+ {t:"Is That in Dollars?", scene:"Un cliente ve el signo $ en el menú.",
+  lines:[["g","Excuse me. How much is the black mole?","Disculpe. ¿Cuánto cuesta el mole negro?"],
+         ["w","It's three hundred and twenty.","Cuesta trescientos veinte."],
+         ["g","Three hundred and twenty dollars?","¿Trescientos veinte dólares?"],
+         ["w","No, no! Pesos. All our prices are in pesos.","¡No, no! Pesos. Todos nuestros precios están en pesos."],
+         ["g","Oh, good! And how much is the soup?","¡Ah, qué bueno! ¿Y cuánto cuesta la sopa?"],
+         ["w","The soup is one hundred and forty pesos.","La sopa cuesta ciento cuarenta pesos."],
+         ["g","Then I'll have the soup and the mole, please.","Entonces quiero la sopa y el mole, por favor."]]},
+ {t:"Here's Your Change", scene:"Una clienta paga en efectivo.",
+  lines:[["w","Here's your check. It's six hundred and eighty pesos.","Aquí está su cuenta. Son seiscientos ochenta pesos."],
+         ["g","I only have a one-thousand-peso bill. Is that okay?","Solo tengo un billete de mil pesos. ¿Está bien?"],
+         ["w","Of course. I'll be right back with your change.","Claro. Ahorita regreso con su cambio."],
+         ["g","Thank you.","Gracias."],
+         ["w","Here you are. Your change is three hundred and twenty pesos.","Aquí tiene. Su cambio son trescientos veinte pesos."],
+         ["g","And this one hundred is for you.","Y estos cien son para usted."],
+         ["w","That's very kind. Thank you!","Muy amable. ¡Gracias!"]]},
+ {t:"Adding the Tip", scene:"Un cliente paga con tarjeta y quiere dejar propina.",
+  lines:[["w","The total is one thousand pesos. Cash or card?","El total son mil pesos. ¿Efectivo o tarjeta?"],
+         ["g","Card, please. Is the tip included?","Tarjeta, por favor. ¿Está incluida la propina?"],
+         ["w","No, it isn't. Would you like to add a tip?","No. ¿Le gustaría agregar propina?"],
+         ["g","Yes. Fifteen percent, please.","Sí. Quince por ciento, por favor."],
+         ["w","That's one hundred and fifty pesos. So, one thousand one hundred and fifty in total.","Son ciento cincuenta pesos. Entonces, mil ciento cincuenta en total."],
+         ["g","Perfect. Here's my card.","Perfecto. Aquí está mi tarjeta."],
+         ["w","Thank you. Would you like a receipt?","Gracias. ¿Quiere un recibo?"]]},
+ {t:"Listen: How Much Is It?", label:"Listen", tip:"Listen and write the price (like 85). / Escucha y escribe el precio (por ejemplo, 85).", doneMsg:"You can understand prices. / Ya entiendes los precios.", quiz:[
+  {q:"How much is the coffee?", h:"¿Cuánto cuesta el café?", say:"The coffee is fifty-five pesos.", type:["55","fifty-five"]},
+  {q:"How much are the tacos?", h:"¿Cuánto cuestan los tacos?", say:"The tacos are ninety pesos.", type:["90","ninety"]},
+  {q:"How much is the mezcal?", h:"¿Cuánto cuesta el mezcal?", say:"The mezcal is one hundred and eighty pesos.", type:["180","one hundred eighty"]},
+  {q:"How much is the fish?", h:"¿Cuánto cuesta el pescado?", say:"The fish is three hundred and forty-five pesos.", type:["345","three hundred forty-five"]},
+  {q:"How much is the check?", h:"¿Cuánto es la cuenta?", say:"Your check is eight hundred and seventy pesos.", type:["870","eight hundred seventy"]},
+  {q:"How much is the total?", h:"¿Cuánto es el total?", say:"The total is one thousand six hundred and fifty pesos.", type:["1,650","one thousand six hundred fifty"]}]},
+ {t:"Count the Money", label:"Practice", tip:"Write the number. / Escribe el número.", doneMsg:"You can count money and give change. / Ya sabes contar dinero y dar cambio.", quiz:[
+  {q:`How much money is this?<span class="cash"><b>$100</b><b>$50</b><i>$10</i></span>`, h:"¿Cuánto dinero es?", type:["160","one hundred sixty"]},
+  {q:`How much money is this?<span class="cash"><b>$200</b><b>$100</b><b>$50</b><i>$10</i><i>$5</i></span>`, h:"¿Cuánto dinero es?", type:["365","three hundred sixty-five"]},
+  {q:`How much money is this?<span class="cash"><b>$500</b><b>$200</b><b>$200</b><i>$5</i><i>$2</i><i>$1</i></span>`, h:"¿Cuánto dinero es?", type:["908","nine hundred eight"]},
+  {q:"The check is $430. The guest gives you $500. How much is the change?", h:"La cuenta es de $430. El cliente te da $500. ¿Cuánto es el cambio?", type:["70","seventy"]},
+  {q:"The check is $680. The guest gives you $1,000. How much is the change?", h:"La cuenta es de $680. El cliente te da $1,000. ¿Cuánto es el cambio?", type:["320","three hundred twenty"]},
+  {q:"Three coffees. They're $55 each. How much is the total?", h:"Tres cafés. Cuestan $55 cada uno. ¿Cuánto es el total?", type:["165","one hundred sixty-five"]},
+  {q:"The check is $800. The tip is ten percent. How much is the tip?", h:"La cuenta es de $800. La propina es del diez por ciento. ¿Cuánto es la propina?", type:["80","eighty"]}]},
+ {t:"Check: How Much?", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["How much ___ the soup?","¿Cuánto cuesta la sopa?",["is","are","do"],0],
+  ["How much ___ the mangoes?","¿Cuánto cuestan los mangos?",["is","are","does"],1],
+  ["How much are the beers?","¿Cuánto cuestan las cervezas?",["It's sixty pesos.","They're sixty pesos each.","There are sixty."],1],
+  ["___ tacos would you like? Three, please.","¿Cuántos tacos quiere? Tres, por favor.",["How much","How many","How"],1],
+  ["The guest asks: “Is that in dollars?”","El cliente pregunta si es en dólares.",["No, it's in pesos.","No, it's in cash.","Yes, keep the change."],0],
+  ["“Keep the change” means:","¿Qué significa?",["Quiero mi cambio.","Quédese con el cambio.","¿Tiene cambio?"],1],
+  ["The guest gives you $1,000 for a $60 coffee. You ask:","El cliente te da $1,000 por un café de $60. Preguntas:",["Do you have anything smaller?","Do you have anything bigger?","How much is it?"],0],
+  {q:"___ or card?", h:"¿Efectivo o tarjeta?", type:["cash"]},
+  {q:"How ___ is it?", h:"¿Cuánto cuesta?", type:["much"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=5"></script>
+</body>
+</html>

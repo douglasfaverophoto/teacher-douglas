@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 1: numbers from 0 to 20, with Spanish help, dialogues and listening.">
+<title>Basics 1 · Numbers 0–20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=5">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsNumbers", short:"Basics 1 Numbers", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 1 of 5",
+ title:"Numbers <span>0–20</span>",
+ sub:"Count people, drinks and tables, and say a phone number. / Cuenta personas, bebidas y mesas, y di un número de teléfono.",
+ nextPage:{href:"/english/restaurant/basics/big-numbers/", t:"Lesson 2 · Big Numbers"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"Los números del 0 al 20", html:`<ul><li>Del 13 al 19, los números terminan en <b>‑teen</b>. Di fuerte el final: thir‑<b>TEEN</b>, four‑<b>TEEN</b>.</li><li>Cuidado al escribir: <b>thirteen</b>, <b>fifteen</b>, <b>eighteen</b> (una sola t), <b>twelve</b>.</li><li>Los teléfonos se dicen número por número. El 0 es <b>zero</b>, pero mucha gente dice «oh».</li></ul>`},
+ {h:"¿Cuántos? · How many?", html:`<p>Usa <b>how many</b> para contar personas o cosas: <b>How many</b> people? <b>How many</b> beers?</p><p>Con dos o más, casi siempre agrega una <b>‑s</b>: one beer, two beer<b>s</b>. Pero: one <b>person</b>, two <b>people</b>.</p><p>En inglés no se dice «we are four» para una mesa. Se dice <b>There are four of us</b>.</p>`}
+ ],
+ grammar:[
+ {h:"How many…? · ¿Cuántos…?", words:[
+  ["How many people?","¿Cuántas personas?",""],
+  ["There are four of us.","Somos cuatro.",""],
+  ["It's just me.","Solo yo.","one person"],
+  ["How many beers would you like?","¿Cuántas cervezas quieren?",""],
+  ["Two, please.","Dos, por favor.",""],
+  ["one glass, two glasses","un vaso, dos vasos","glass: add -es"],
+  ["one person, two people","una persona, dos personas",""]]}
+ ],
+ vocab:[
+ {h:"0 to 10 · Del 0 al 10", tight:true, words:[
+  ["zero","0 · cero"],["one","1 · uno"],["two","2 · dos"],["three","3 · tres"],["four","4 · cuatro"],["five","5 · cinco"],["six","6 · seis"],["seven","7 · siete"],["eight","8 · ocho"],["nine","9 · nueve"],["ten","10 · diez"]]},
+ {h:"11 to 20 · Del 11 al 20", tight:true, words:[
+  ["eleven","11 · once"],["twelve","12 · doce"],["thirteen","13 · trece"],["fourteen","14 · catorce"],["fifteen","15 · quince"],["sixteen","16 · dieciséis"],["seventeen","17 · diecisiete"],["eighteen","18 · dieciocho"],["nineteen","19 · diecinueve"],["twenty","20 · veinte"]]},
+ {h:"Numbers in the restaurant · Números en el restaurante", words:[
+  ["a table for two","una mesa para dos","A table for two, please."],
+  ["a party of six","un grupo de seis","We have a party of six."],
+  ["table number nine","la mesa número nueve","This is for table nine."],
+  ["phone number","número de teléfono","What's your phone number?"],
+  ["one more","uno más","One more beer, please."],
+  ["an extra chair","una silla extra","Can we have an extra chair?"],
+  ["a dozen","una docena (12)","A dozen tortillas, please."]]}
+ ],
+ items:[
+ {t:"How Many People?", scene:"Un grupo llega sin reservación.",
+  lines:[["w","Good evening! How many people?","¡Buenas noches! ¿Cuántas personas?"],
+         ["g","There are five of us.","Somos cinco."],
+         ["w","Five. Do you need a chair for the baby?","Cinco. ¿Necesitan una silla para el bebé?"],
+         ["g","Yes, please. One chair for the baby.","Sí, por favor. Una silla para el bebé."],
+         ["w","No problem. Table eleven is ready. This way, please.","Claro que sí. La mesa once está lista. Por aquí, por favor."]]},
+ {t:"Two Beers, Three Waters", scene:"El mesero toma la orden de bebidas.",
+  lines:[["w","What would you like to drink?","¿Qué les gustaría tomar?"],
+         ["g","Two beers, please.","Dos cervezas, por favor."],
+         ["w","Two beers. And how many waters?","Dos cervezas. ¿Y cuántas aguas?"],
+         ["g","Three waters. And one lemonade for my son.","Tres aguas. Y una limonada para mi hijo."],
+         ["w","So, two beers, three waters and one lemonade?","Entonces, ¿dos cervezas, tres aguas y una limonada?"],
+         ["g","That's right. Six drinks.","Así es. Seis bebidas."]]},
+ {t:"What's Your Phone Number?", scene:"Una clienta reserva por teléfono. Los números se dicen uno por uno.",
+  lines:[["g","Hi. A table for eight tonight, please.","Hola. Una mesa para ocho hoy en la noche, por favor."],
+         ["w","For eight people. What's your name, please?","Para ocho personas. ¿Cuál es su nombre, por favor?"],
+         ["g","My name is Anna Miller.","Me llamo Anna Miller."],
+         ["w","Thank you, Anna. And what's your phone number?","Gracias, Anna. ¿Y cuál es su número de teléfono?"],
+         ["g","It's five five five, zero one four, seven two nine six.","Es cinco cinco cinco, cero uno cuatro, siete dos nueve seis."],
+         ["w","Five five five, zero one four, seven two nine six. Is that right?","Cinco cinco cinco, cero uno cuatro, siete dos nueve seis. ¿Es correcto?"],
+         ["g","Yes, that's right. See you tonight!","Sí, es correcto. ¡Nos vemos en la noche!"]]},
+ {t:"Which Table?", roles:{w:{name:"Captain",es:"Capitán"}, g:{name:"New waiter",es:"Mesero nuevo"}}, scene:"El capitán le da platos al mesero nuevo.",
+  lines:[["w","Can you take these three plates, please?","¿Puedes llevar estos tres platos, por favor?"],
+         ["g","Sure. Which table?","Claro. ¿A qué mesa?"],
+         ["w","Table twelve.","A la mesa doce."],
+         ["g","Table two?","¿A la mesa dos?"],
+         ["w","No, twelve. One, two. It's next to the window.","No, doce. Uno, dos. Está junto a la ventana."],
+         ["g","Got it. Three plates for table twelve.","Entendido. Tres platos para la mesa doce."]]},
+ {t:"Listen: Write the Number", label:"Listen", tip:"Listen and write the number (like 7). / Escucha y escribe el número (por ejemplo, 7).", doneMsg:"You can hear numbers from 0 to 20. / Ya entiendes los números del 0 al 20.", quiz:[
+  {q:"How many people?", h:"¿Cuántas personas?", say:"A table for six, please.", type:["6","six"]},
+  {q:"Which table?", h:"¿Qué mesa?", say:"This is for table twelve.", type:["12","twelve"]},
+  {q:"How many tortillas?", h:"¿Cuántas tortillas?", say:"Can we have eight tortillas, please?", type:["8","eight"]},
+  {q:"How many people?", h:"¿Cuántas personas?", say:"There are fifteen of us.", type:["15","fifteen"]},
+  {q:"Which table?", h:"¿Qué mesa?", say:"They are at table three.", type:["3","three"]},
+  {q:"How many minutes?", h:"¿Cuántos minutos?", say:"Your table is ready in twenty minutes.", type:["20","twenty"]},
+  {q:"What's the phone number?", h:"Escribe los 7 números juntos.", say:"Five five five, zero one nine eight.", type:["5550198","555 0198"]}]},
+ {t:"Check: Numbers 0–20", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["11","¿Cómo se dice?",["twelve","eleven","seven"],1],
+  ["13","¿Cómo se dice?",["thirteen","three","fourteen"],0],
+  ["___ people? Four.","¿Cuántas personas? Cuatro.",["How much","How many","How old"],1],
+  ["Somos seis.","¿Cómo se dice en inglés?",["We six.","There are six of us.","It is six of us."],1],
+  ["Two ___, please.","Dos cervezas, por favor.",["beer","beers","beeres"],1],
+  ["One person, three ___.","Una persona, tres personas.",["persons","people","peoples"],1],
+  {q:"Two beers + three waters + one lemonade = ___ drinks", h:"Escribe el número.", type:["6","six"]},
+  {q:"Write the word: 12", h:"Escribe la palabra en inglés.", type:["twelve"]},
+  {q:"Write the word: 8", h:"Escribe la palabra en inglés.", type:["eight"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=5"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ Static site for teacher.douglasryanfavero.com, hosted on Cloudflare Pages (no bu
 
 - `/` – Teacher Douglas home
 - `/english/restaurant/` – Restaurant English class page: every student activity, by section and level (old `/ell/*` URLs 301 here, see `_redirects`)
+- `/english/restaurant/basics/` – The Basics (A1): `numbers/`, `big-numbers/`, `pesos/`, `days/`, `months/` on `dialogues.js` (adds `notes:[…]` Spanish explanations, `tight` word lists, and quiz questions with `say` (listen) or `type` (typed answer))
 - `/english/restaurant/readings/table-seven/` – Table Seven (A1, its own page) · `the-red-bag/` (easier A1, Spanish help) · `the-secret-ingredient/` (A2) on the reader engine
 - `/english/restaurant/dialogues/a1/` and `a2/` – put-the-lines-in-order dialogues (`assets/dialogues.js` + `dialogues.css`, Sortable from cdnjs; drag or tap two lines to swap)
 - `/english/restaurant/mezcal/` – Mezcal lessons (A2): `taste/`, `magueys/`, `joven-anejo/`, `cocktails/` run on `dialogues.js` (a page can add `vocab:[…]` tap-to-hear word lists and a `{t, quiz:[…]}` check item); `choose/` is the branching conversation on `assets/branch.js` + `branch.css` (play as guest or waiter, 13 endings; waiter-mode wrong answers are what the waiter would say to a different guest answer)
