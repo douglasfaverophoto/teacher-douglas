@@ -91,3 +91,9 @@
 .board caption{font-family:var(--mono);font-weight:700;padding-bottom:6px}
 .board th,.board td{text-align:left;padding:6px 8px;border-top:1px dashed var(--rule);vertical-align:top}
 .cash+small{margin-top:6px}
+.clock{display:block;width:150px;height:150px;margin:8px 0 4px}
+.clock circle{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.clock text{font:700 9.5px var(--body);fill:var(--ink);text-anchor:middle}
+.clock path{stroke-linecap:round;fill:none}
+.clock .hh{stroke:var(--wine);stroke-width:5}
+.clock .mh{stroke:var(--ink);stroke-width:3}

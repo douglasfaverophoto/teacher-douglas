@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 6: telling time, with clocks, Spanish help, dialogues and listening.">
+<title>Basics 6 · What Time Is It?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=6">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsTime", short:"Basics 6 Time", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 6 of 7",
+ title:"What time <span>is it?</span>",
+ sub:"Read the clock, and say a.m. and p.m. / Lee el reloj y usa a.m. y p.m.",
+ prevPage:{href:"/english/restaurant/basics/months/#7", t:"Lesson 5 · Check"},
+ nextPage:{href:"/english/restaurant/basics/hours/", t:"Lesson 7 · What Time Do You Open?"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"¿Qué hora es?", html:`<ul><li>La hora siempre empieza con <b>It's</b>: <b>It's</b> one o'clock. <b>It's</b> five o'clock. En español cambia («es la una», «son las cinco»); en inglés no.</li><li><b>O'clock</b> solo se usa con la hora en punto: seven <b>o'clock</b>. No se dice «seven thirty o'clock».</li></ul>`},
+ {h:"La forma más fácil", html:`<p>Di la hora y luego los minutos, como en un reloj digital:</p><ul><li>7:15 = <b>seven fifteen</b></li><li>7:30 = <b>seven thirty</b></li><li>7:45 = <b>seven forty-five</b></li><li>7:05 = <b>seven oh five</b> (el 0 se dice «oh»)</li></ul><p>Con esto ya puedes decir cualquier hora.</p>`},
+ {h:"Y media, y cuarto, cuarto para", html:`<p>También vas a escuchar estas formas:</p><ul><li><b>half past seven</b> = las siete y media (7:30)</li><li><b>quarter past seven</b> = las siete y cuarto (7:15)</li><li><b>quarter to eight</b> = cuarto para las ocho (7:45)</li><li><b>ten to eight</b> = diez para las ocho (7:50)</li></ul><p><b>Past</b> es después de la hora. <b>To</b> es lo que falta para la siguiente hora.</p>`},
+ {h:"a.m. y p.m., no 19:00", html:`<p>Los clientes de Estados Unidos casi nunca usan el horario de 24 horas. No digas «nineteen o'clock». Las 19:00 son <b>seven p.m.</b></p><ul><li><b>a.m.</b> = de la medianoche al mediodía</li><li><b>p.m.</b> = del mediodía a la medianoche</li></ul><p>Truco: después de las 12:00, resta 12. 20:00 − 12 = <b>8 p.m.</b></p>`}
+ ],
+ grammar:[
+ {h:"Asking the time · Preguntar la hora", words:[
+  ["What time is it?","¿Qué hora es?",""],
+  ["It's three o'clock.","Son las tres.",""],
+  ["It's one o'clock.","Es la una.",""],
+  ["Do you have the time?","¿Tiene la hora?",""],
+  ["It's almost nine.","Ya casi son las nueve.",""],
+  ["It's a little after nine.","Son las nueve y algo.",""]]},
+ {h:"Past and to · Y / para", words:[
+  ["It's half past seven.","Son las siete y media.",""],
+  ["It's quarter past seven.","Son las siete y cuarto.",""],
+  ["It's quarter to eight.","Es cuarto para las ocho.",""],
+  ["It's ten past seven.","Son las siete y diez.",""],
+  ["It's ten to eight.","Son diez para las ocho.",""]]}
+ ],
+ vocab:[
+ {h:"On the hour · En punto", tight:true, words:[
+  ["one o'clock","1:00"],["two o'clock","2:00"],["three o'clock","3:00"],["four o'clock","4:00"],["five o'clock","5:00"],["six o'clock","6:00"],["seven o'clock","7:00"],["eight o'clock","8:00"],["nine o'clock","9:00"],["ten o'clock","10:00"],["eleven o'clock","11:00"],["twelve o'clock","12:00"]]},
+ {h:"With minutes · Con minutos", tight:true, words:[
+  ["eight oh five","8:05"],["eight ten","8:10"],["eight fifteen","8:15"],["eight twenty","8:20"],["eight twenty-five","8:25"],["eight thirty","8:30"],["eight thirty-five","8:35"],["eight forty","8:40"],["eight forty-five","8:45"],["eight fifty","8:50"],["eight fifty-five","8:55"]]},
+ {h:"Parts of the day · Partes del día", words:[
+  ["noon","mediodía (12 p.m.)","We meet at noon."],
+  ["midnight","medianoche (12 a.m.)","The bar closes at midnight."],
+  ["eight a.m.","las ocho de la mañana",""],
+  ["eight p.m.","las ocho de la noche",""],
+  ["in the morning","de / en la mañana","It's ten in the morning."],
+  ["in the afternoon","de / en la tarde","It's three in the afternoon."],
+  ["at night","de / en la noche","It's ten at night."]]},
+ {h:"Time words · Palabras de tiempo", words:[
+  ["a minute","un minuto","One minute, please."],
+  ["an hour","una hora","It takes an hour."],
+  ["half an hour","media hora","We have half an hour."],
+  ["early","temprano","You're early!"],
+  ["late","tarde","Sorry, I'm late."],
+  ["on time","a tiempo","The guests are on time."],
+  ["now","ahora","It's nine o'clock now."],
+  ["a clock","un reloj (de pared)","The clock is above the bar."],
+  ["a watch","un reloj (de mano)","I have a new watch."]]}
+ ],
+ items:[
+ {t:"What Time Is It?", scene:"Una clienta tiene boletos para un concierto.",
+  lines:[["g","Excuse me, what time is it?","Disculpe, ¿qué hora es?"],
+         ["w","It's seven fifteen.","Son las siete y cuarto."],
+         ["g","Oh, good. Our concert is at eight thirty.","Ah, qué bueno. Nuestro concierto es a las ocho y media."],
+         ["w","No problem. You have more than an hour.","No hay problema. Tienen más de una hora."],
+         ["g","Great. Then we have time for dessert!","Perfecto. ¡Entonces tenemos tiempo para un postre!"]]},
+ {t:"You're Early!", roles:{w:{name:"Captain",es:"Capitán"}, g:{name:"New waiter",es:"Mesera nueva"}}, scene:"La mesera nueva llega antes de su turno.",
+  lines:[["w","Good morning! You're early.","¡Buenos días! Llegas temprano."],
+         ["g","Am I? What time is it?","¿Sí? ¿Qué hora es?"],
+         ["w","It's quarter to twelve. You start at twelve thirty.","Es cuarto para las doce. Empiezas a las doce y media."],
+         ["g","Oh no! I thought it was twelve fifteen.","¡Ay, no! Pensé que eran las doce y cuarto."],
+         ["w","That's okay. Have a coffee. You have forty-five minutes.","No pasa nada. Tómate un café. Tienes cuarenta y cinco minutos."]]},
+ {t:"Nineteen o'Clock?", scene:"El mesero usa el horario de 24 horas y la clienta no entiende.",
+  lines:[["g","What time does the music start?","¿A qué hora empieza la música?"],
+         ["w","At nineteen thirty.","A las diecinueve treinta."],
+         ["g","Sorry, nineteen thirty? What time is that?","Perdón, ¿diecinueve treinta? ¿Qué hora es esa?"],
+         ["w","I'm sorry. Seven thirty p.m.","Disculpe. Las siete y media de la noche."],
+         ["g","Oh, half past seven! And what time does it finish?","¡Ah, las siete y media! ¿Y a qué hora termina?"],
+         ["w","It finishes at ten p.m.","Termina a las diez de la noche."]]},
+ {t:"The Taxi Is Late", scene:"Un cliente espera su taxi afuera del restaurante.",
+  lines:[["g","Do you have the time, please?","¿Tiene la hora, por favor?"],
+         ["w","Yes, it's ten past ten.","Sí, son las diez y diez."],
+         ["g","My taxi is late. It was for ten o'clock.","Mi taxi viene tarde. Era para las diez."],
+         ["w","Ten minutes is normal on Saturday night.","Diez minutos es normal en sábado en la noche."],
+         ["g","That's true. And our bus is at midnight, so we're okay.","Es cierto. Y nuestro autobús sale a medianoche, así que estamos bien."],
+         ["w","You have plenty of time. Look, here's your taxi!","Tienen tiempo de sobra. ¡Mire, aquí está su taxi!"]]},
+ {t:"Read the Clock", label:"Practice", tip:"Look at the clock and choose. / Mira el reloj y escoge.", doneMsg:"You can read the clock in English. / Ya sabes leer el reloj en inglés.", quiz:[
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L66.5 59.5'/><path class='mh' d='M50 50L50.0 22.0'/></svg>", h:"¿Qué hora es?", opts:["It's four o'clock.","It's twelve o'clock.","It's four twelve."], r:0},
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L31.6 45.1'/><path class='mh' d='M50 50L50.0 78.0'/></svg>", h:"¿Qué hora es?", opts:["It's half past ten.","It's half past nine.","It's six forty-five."], r:1},
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L67.6 42.7'/><path class='mh' d='M50 50L78.0 50.0'/></svg>", h:"¿Qué hora es?", opts:["It's quarter to two.","It's three ten.","It's quarter past two."], r:2},
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L42.7 67.6'/><path class='mh' d='M50 50L22.0 50.0'/></svg>", h:"¿Qué hora es?", opts:["It's quarter to seven.","It's quarter to six.","It's quarter past seven."], r:0},
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L48.3 31.1'/><path class='mh' d='M50 50L25.8 36.0'/></svg>", h:"¿Qué hora es?", opts:["It's ten past eleven.","It's ten to twelve.","It's ten to eleven."], r:1},
+  {q:"What time is it?<svg class='clock' viewBox='0 0 100 100' role='img' aria-label='clock'><circle cx='50' cy='50' r='46'/><text x='68.0' y='22.2'>1</text><text x='81.2' y='35.4'>2</text><text x='86.0' y='53.4'>3</text><text x='81.2' y='71.4'>4</text><text x='68.0' y='84.6'>5</text><text x='50.0' y='89.4'>6</text><text x='32.0' y='84.6'>7</text><text x='18.8' y='71.4'>8</text><text x='14.0' y='53.4'>9</text><text x='18.8' y='35.4'>10</text><text x='32.0' y='22.2'>11</text><text x='50.0' y='17.4'>12</text><path class='hh' d='M50 50L60.2 34.0'/><path class='mh' d='M50 50L64.0 25.8'/></svg>", h:"¿Qué hora es?", opts:["It's one fifty.","It's one oh five.","It's five oh one."], r:1}]},
+ {t:"Listen: What Time?", label:"Listen", tip:"Listen and write the time (like 7:30). / Escucha y escribe la hora (por ejemplo, 7:30).", doneMsg:"You can hear the time. / Ya entiendes la hora.", quiz:[
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's eight o'clock.", type:["8:00", "800", "8 00", "8", "eight", "eight o'clock", "8 o'clock", "8:00 pm", "8:00pm", "800 pm", "800pm", "8 00 pm", "8 00pm", "8 pm", "8pm", "eight pm", "eightpm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's three thirty.", type:["3:30", "330", "3 30", "three thirty", "half past three", "3:30 pm", "3:30pm", "330 pm", "330pm", "3 30 pm", "3 30pm", "three thirty pm", "three thirtypm", "half past three pm", "half past threepm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's six fifteen.", type:["6:15", "615", "6 15", "six fifteen", "quarter past six", "6:15 pm", "6:15pm", "615 pm", "615pm", "6 15 pm", "6 15pm", "six fifteen pm", "six fifteenpm", "quarter past six pm", "quarter past sixpm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's one fifty.", type:["1:50", "150", "1 50", "one fifty", "1:50 pm", "1:50pm", "150 pm", "150pm", "1 50 pm", "1 50pm", "one fifty pm", "one fiftypm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's half past nine.", type:["9:30", "930", "9 30", "nine thirty", "half past nine", "9:30 pm", "9:30pm", "930 pm", "930pm", "9 30 pm", "9 30pm", "nine thirty pm", "nine thirtypm", "half past nine pm", "half past ninepm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's quarter to eight.", type:["7:45", "745", "7 45", "seven forty five", "quarter to eight", "7:45 pm", "7:45pm", "745 pm", "745pm", "7 45 pm", "7 45pm", "seven forty five pm", "seven forty fivepm", "quarter to eight pm", "quarter to eightpm"]},
+  {q:"What time is it?", h:"¿Qué hora es?", say:"It's five oh five.", type:["5:05", "505", "5 05", "five oh five", "5:05 pm", "5:05pm", "505 pm", "505pm", "5 05 pm", "5 05pm", "five oh five pm", "five oh fivepm"]}]},
+ {t:"Check: Telling Time", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["Es la una.","¿Cómo se dice?",["It's one o'clock.","Is one o'clock.","They are one o'clock."],0],
+  ["10:30","¿Cómo se dice?",["ten thirty o'clock","half past ten","half to ten"],1],
+  ["4:45","¿Cómo se dice?",["quarter to four","quarter past four","quarter to five"],2],
+  ["8:05","¿Cómo se dice?",["eight five","eight oh five","eight fifty"],1],
+  ["12 p.m. is:","¿Qué es?",["noon","midnight","morning"],0],
+  ["The concert is at 8:00. You arrive at 8:20. You are ___.","El concierto es a las 8:00. Llegas a las 8:20.",["early","on time","late"],2],
+  {q:"20:00 = ___ p.m.", h:"Escribe la hora.", type:["8:00", "800", "8 00", "8", "eight", "eight o'clock", "8 o'clock", "8:00 pm", "8:00pm", "800 pm", "800pm", "8 00 pm", "8 00pm", "8 pm", "8pm", "eight pm", "eightpm"]},
+  {q:"17:30 = ___ p.m.", h:"Escribe la hora.", type:["5:30", "530", "5 30", "five thirty", "half past five", "5:30 pm", "5:30pm", "530 pm", "530pm", "5 30 pm", "5 30pm", "five thirty pm", "five thirtypm", "half past five pm", "half past fivepm"]},
+  {q:"What ___ is it? It's nine o'clock.", h:"¿Qué hora es? Son las nueve.", type:["time"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=6"></script>
+</body>
+</html>

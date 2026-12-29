@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Basic English for waiters, lesson 7: opening hours, reservation times and waits, with Spanish help.">
+<title>Basics 7 · What Time Do You Open?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/reader.css">
+<link rel="stylesheet" href="/assets/dialogues.css?v=6">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.DIALOGUES = {
+ id:"basicsHours", short:"Basics 7 Hours", lang:"en-US", level:"A1",
+ kicker:"Casa Jacaranda · The Basics · Lesson 7 of 7",
+ title:"What time do <span>you open?</span>",
+ sub:"Opening hours, reservations, waiting and your shift. / Horarios, reservaciones, espera y tu turno.",
+ prevPage:{href:"/english/restaurant/basics/time/#7", t:"Lesson 6 · Check"},
+ back:{href:"/english/restaurant/#basics", label:"Teacher Douglas · Restaurant English"},
+ ui:{all:"← This lesson / Esta lección", back:"This lesson / Esta lección", allShort:"Lesson / Lección", next:"Next / Siguiente →",
+  howto:"<b>Cómo funciona:</b> <b>1.</b> Lee la explicación en español. <b>2.</b> Toca las palabras para escucharlas. <b>3.</b> Pon cada diálogo en orden: arrastra una línea, o toca dos líneas para cambiarlas de lugar. <b>4.</b> Haz los ejercicios y el <b>Check</b>."},
+ voices:["daniel","alex","fred","david","mark","guy","aaron","arthur","tom","oliver","george","james","ryan","eric","andrew","brian","christopher","roger","male"],
+ roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"Guest",es:"Cliente"}},
+
+ notes:[
+ {h:"A las siete · at", html:`<ul><li>«A las» es <b>at</b>: <b>at</b> seven o'clock, <b>at</b> eight thirty.</li><li>«De… a…» es <b>from… to…</b>: <b>from</b> one <b>to</b> eleven.</li><li>«Hasta» es <b>until</b>: We're open <b>until</b> eleven.</li></ul><p>Recuerda los tres: <b>at</b> seven, <b>on</b> Friday, <b>in</b> May.</p>`},
+ {h:"¿A qué hora…? · What time do / does", html:`<ul><li><b>What time do</b> you open? <b>We open</b> at one.</li><li><b>What time does</b> the kitchen close? <b>It closes</b> at ten thirty.</li></ul><p>Con una cosa (the kitchen, the bar, the music) usa <b>does</b> en la pregunta y agrega <b>-s</b> en la respuesta: it close<b>s</b>, it start<b>s</b>.</p>`},
+ {h:"En veinte minutos · in", html:`<p>Para decir cuánto falta, usa <b>in</b>: Your table is ready <b>in</b> twenty minutes.</p><p>Para decir cuánto tarda algo, usa <b>It takes</b>: <b>It takes</b> twenty minutes.</p><p>Cuidado con «ahorita». Para un cliente, <b>right now</b> es en este momento. Si vas a tardar, di los minutos: <b>in five minutes</b>.</p>`}
+ ],
+ grammar:[
+ {h:"What time…? · ¿A qué hora…?", words:[
+  ["What time do you open?","¿A qué hora abren?",""],
+  ["We open at one p.m.","Abrimos a la una de la tarde.",""],
+  ["What time do you close?","¿A qué hora cierran?",""],
+  ["We close at eleven p.m.","Cerramos a las once de la noche.",""],
+  ["What time does the kitchen close?","¿A qué hora cierra la cocina?",""],
+  ["It closes at ten thirty.","Cierra a las diez y media.",""],
+  ["We're open from one to eleven.","Abrimos de una a once.",""],
+  ["We're open until eleven.","Estamos abiertos hasta las once.",""]]},
+ {h:"Reservations and waiting · Reservar y esperar", words:[
+  ["What time would you like?","¿A qué hora le gustaría?",""],
+  ["At eight o'clock, please.","A las ocho, por favor.",""],
+  ["Is eight thirty okay?","¿Está bien a las ocho y media?",""],
+  ["How long is the wait?","¿Cuánto hay que esperar?",""],
+  ["Your table is ready in ten minutes.","Su mesa está lista en diez minutos.",""],
+  ["It takes about twenty minutes.","Tarda unos veinte minutos.",""]]}
+ ],
+ vocab:[
+ {h:"When? · ¿Cuándo?", words:[
+  ["at","a la / a las","Come at two o'clock."],
+  ["from … to","de … a","From one to five."],
+  ["until","hasta","We're open until eleven."],
+  ["before","antes de","Please come before nine."],
+  ["after","después de","It's quiet after ten."],
+  ["around","como a las / alrededor de","We'll be there around eight."],
+  ["between","entre","Between seven and nine, we're busy."],
+  ["in ten minutes","en diez minutos","I'll be back in ten minutes."]]},
+ {h:"Open and close · Abrir y cerrar", words:[
+  ["to open","abrir","We open at one."],
+  ["to close","cerrar","We close at eleven."],
+  ["to start","empezar","The music starts at eight."],
+  ["to finish","terminar","The music finishes at ten."],
+  ["the kitchen","la cocina","The kitchen closes at ten thirty."],
+  ["last orders","últimas órdenes","Last orders are at ten thirty."],
+  ["opening hours","horario","Our opening hours are on the door."]]},
+ {h:"Meals and work · Comidas y trabajo", words:[
+  ["breakfast","desayuno","We don't serve breakfast."],
+  ["lunch","comida / almuerzo","Lunch is from one to five."],
+  ["dinner","cena","Dinner is from six to eleven."],
+  ["a shift","un turno","My shift starts at noon."],
+  ["a break","un descanso","I have a break at five."],
+  ["right now","en este momento","I'm coming right now."],
+  ["right away","enseguida","I'll bring it right away."],
+  ["Take your time.","Tómese su tiempo.",""]]}
+ ],
+ items:[
+ {t:"What Time Do You Open?", scene:"Una clienta llama para preguntar el horario.",
+  lines:[["w","Casa Jacaranda, good morning.","Casa Jacaranda, buenos días."],
+         ["g","Hi. What time do you open today?","Hola. ¿A qué hora abren hoy?"],
+         ["w","We open at one p.m.","Abrimos a la una de la tarde."],
+         ["g","And what time do you close?","¿Y a qué hora cierran?"],
+         ["w","At eleven, but the kitchen closes at ten thirty.","A las once, pero la cocina cierra a las diez y media."],
+         ["g","Perfect. We'll be there around nine.","Perfecto. Llegamos como a las nueve."]]},
+ {t:"A Table at Eight", scene:"Un cliente reserva para el viernes. A las ocho ya no hay mesas.",
+  lines:[["g","Hello. I'd like a table for Friday night, please.","Hola. Quisiera una mesa para el viernes en la noche, por favor."],
+         ["w","Of course. What time would you like?","Claro. ¿A qué hora le gustaría?"],
+         ["g","At eight o'clock.","A las ocho."],
+         ["w","I'm sorry, we're full at eight. Is eight forty-five okay?","Lo siento, a las ocho estamos llenos. ¿Está bien a las ocho cuarenta y cinco?"],
+         ["g","That's a little late. Do you have anything before eight?","Es un poco tarde. ¿Tiene algo antes de las ocho?"],
+         ["w","Yes, I have a table at seven fifteen.","Sí, tengo una mesa a las siete y cuarto."],
+         ["g","Seven fifteen is great. For two people.","A las siete y cuarto está muy bien. Para dos personas."],
+         ["w","Friday at seven fifteen, two people. See you then!","Viernes a las siete y cuarto, dos personas. ¡Nos vemos!"]]},
+ {t:"How Long Does It Take?", scene:"Los clientes tienen poco tiempo para comer.",
+  lines:[["g","How long does the mole take? We have a tour at three.","¿Cuánto tarda el mole? Tenemos un tour a las tres."],
+         ["w","It takes about fifteen minutes.","Tarda unos quince minutos."],
+         ["g","What time is it now?","¿Qué hora es?"],
+         ["w","It's ten past two. You have fifty minutes.","Son las dos y diez. Tienen cincuenta minutos."],
+         ["g","Okay, two moles, please. And can you bring the check with the food?","Bueno, dos moles, por favor. ¿Y puede traer la cuenta con la comida?"],
+         ["w","Of course. I'll bring the drinks right away.","Claro. Enseguida les traigo las bebidas."]]},
+ {t:"My Shift", roles:{w:{name:"Waiter",es:"Mesero"}, g:{name:"New waiter",es:"Mesera nueva"}}, scene:"Dos compañeros comparan sus horarios.",
+  lines:[["w","What time do you start tomorrow?","¿A qué hora empiezas mañana?"],
+         ["g","I start at noon. And you?","Empiezo a mediodía. ¿Y tú?"],
+         ["w","I start at five, and I work until midnight.","Yo empiezo a las cinco y trabajo hasta la medianoche."],
+         ["g","That's late! I finish at eight.","¡Qué tarde! Yo termino a las ocho."],
+         ["w","Do you have a break?","¿Tienes un descanso?"],
+         ["g","Yes, from four to four thirty.","Sí, de cuatro a cuatro y media."],
+         ["w","Then I'll see you between five and eight.","Entonces nos vemos entre las cinco y las ocho."]]},
+ {t:"Listen: Hours and Reservations", label:"Listen", tip:"Listen and write the time (like 7:30). / Escucha y escribe la hora (por ejemplo, 7:30).", doneMsg:"You can take a reservation by phone. / Ya puedes tomar una reservación por teléfono.", quiz:[
+  {q:"What time is the reservation?", h:"¿A qué hora es la reservación?", say:"A table for two at seven thirty, please.", type:["7:30", "730", "7 30", "seven thirty", "half past seven", "7:30 pm", "7:30pm", "730 pm", "730pm", "7 30 pm", "7 30pm", "seven thirty pm", "seven thirtypm", "half past seven pm", "half past sevenpm"]},
+  {q:"What time does the restaurant open?", h:"¿A qué hora abre el restaurante?", say:"We open at one p.m.", type:["1:00", "100", "1 00", "1", "one", "one o'clock", "1 o'clock", "1:00 pm", "1:00pm", "100 pm", "100pm", "1 00 pm", "1 00pm", "1 pm", "1pm", "one pm", "onepm"]},
+  {q:"What time does the kitchen close?", h:"¿A qué hora cierra la cocina?", say:"The restaurant closes at eleven, but the kitchen closes at ten thirty.", type:["10:30", "1030", "10 30", "ten thirty", "half past ten", "10:30 pm", "10:30pm", "1030 pm", "1030pm", "10 30 pm", "10 30pm", "ten thirty pm", "ten thirtypm", "half past ten pm", "half past tenpm"]},
+  {q:"What time is the reservation now?", h:"¿A qué hora es la reservación ahora?", say:"Can we change our reservation from eight o'clock to nine fifteen?", type:["9:15", "915", "9 15", "nine fifteen", "quarter past nine", "9:15 pm", "9:15pm", "915 pm", "915pm", "9 15 pm", "9 15pm", "nine fifteen pm", "nine fifteenpm", "quarter past nine pm", "quarter past ninepm"]},
+  {q:"How many minutes?", h:"¿Cuántos minutos?", say:"Your table is ready in twenty minutes.", type:["20","twenty","20 minutes","twenty minutes"]},
+  {q:"What time does the music start?", h:"¿A qué hora empieza la música?", say:"The music starts at quarter past eight.", type:["8:15", "815", "8 15", "eight fifteen", "quarter past eight", "8:15 pm", "8:15pm", "815 pm", "815pm", "8 15 pm", "8 15pm", "eight fifteen pm", "eight fifteenpm", "quarter past eight pm", "quarter past eightpm"]}]},
+ {t:"The Reservation Book", label:"Read", tip:"Read the page and choose. / Lee la página y escoge.", doneMsg:"You can read the reservation book. / Ya sabes leer el libro de reservaciones.",
+  img:`<table class="board"><caption>FRIDAY · RESERVATIONS</caption><tbody><tr><th>1:30 p.m.</th><td>Miller · 4 people</td></tr><tr><th>3:00 p.m.</th><td>García · 6 people</td></tr><tr><th>7:15 p.m.</th><td>Brown · 2 people</td></tr><tr><th>8:00 p.m.</th><td>Wilson · 5 people · birthday</td></tr><tr><th>8:45 p.m.</th><td>Lee · 2 people</td></tr></tbody></table>`, quiz:[
+  ["What time is the García reservation?","¿A qué hora es la reservación de García?",["At three o'clock","At half past one","At eight o'clock"],0],
+  ["Who comes at quarter past seven?","¿Quién llega a las siete y cuarto?",["Lee","Brown","Miller"],1],
+  ["Who comes at quarter to nine?","¿Quién llega a cuarto para las nueve?",["Wilson","Brown","Lee"],2],
+  ["What time is the birthday dinner?","¿A qué hora es la cena de cumpleaños?",["At 7:15 p.m.","At 8:00 p.m.","At 8:45 p.m."],1],
+  ["How many reservations are there before 5 p.m.?","¿Cuántas reservaciones hay antes de las 5 p.m.?",["Two","Three","Five"],0],
+  ["It's 8:20. The Wilson family arrives. They are ___.","Son las 8:20. Llega la familia Wilson.",["early","on time","late"],2]]},
+ {t:"Check: Hours", tip:"Choose or write the answer. / Escoge o escribe la respuesta.", quiz:[
+  ["We open ___ one o'clock.","Abrimos a la una.",["on","at","in"],1],
+  ["We're open ___ one ___ eleven.","Abrimos de una a once.",["from … to","at … at","in … until"],0],
+  ["What time ___ the kitchen close?","¿A qué hora cierra la cocina?",["do","is","does"],2],
+  ["The music ___ at eight.","La música empieza a las ocho.",["start","starts","starting"],1],
+  ["Your table is ready ___ ten minutes.","Su mesa está lista en diez minutos.",["in","at","on"],0],
+  ["See you ___ Friday ___ seven.","Nos vemos el viernes a las siete.",["at … on","on … at","in … at"],1],
+  ["The food takes 20 minutes. What do you say?","La comida tarda 20 minutos. ¿Qué dices?",["It takes about twenty minutes.","It's coming right now.","It's twenty o'clock."],0],
+  {q:"We're open ___ eleven p.m.", h:"Estamos abiertos hasta las once de la noche.", type:["until","till","til"]},
+  {q:"What ___ would you like? At eight, please.", h:"¿A qué hora le gustaría? A las ocho, por favor.", type:["time"]}]}
+ ]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="/assets/player.js"></script>
+<script src="/assets/dialogues.js?v=6"></script>
+</body>
+</html>
