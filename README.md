@@ -3,7 +3,7 @@
 Static site for teacher.douglasryanfavero.com, hosted on Cloudflare Pages (no build step). Push to main = deploy.
 
 - `/` – Teacher Douglas home
-- `/english/restaurant/` – Restaurant English class page: every student activity, by section and level (old `/ell/*` URLs 301 here, see `_redirects`)
+- `/english/restaurant/` – Restaurant English class page: one Start / Continue button, then numbered units (`details.unit`, one open at a time) and stories; add a lesson as a `.lesson` row with `data-progress` and `data-total` (old `/ell/*` URLs 301 here, see `_redirects`)
 - `/english/restaurant/basics/` – The Basics (A1): `numbers/`, `big-numbers/`, `pesos/`, `days/`, `months/`, `time/`, `hours/` on `dialogues.js` (adds `notes:[…]` Spanish explanations, `tight` word lists, and quiz questions with `say` (listen) or `type` (typed answer))
 - `/english/restaurant/readings/table-seven/` – Table Seven (A1, its own page) · `the-red-bag/` (easier A1, Spanish help) · `the-secret-ingredient/` (A2) on the reader engine
 - `/english/restaurant/dialogues/a1/` and `a2/` – put-the-lines-in-order dialogues (`assets/dialogues.js` + `dialogues.css`, Sortable from cdnjs; drag or tap two lines to swap)
@@ -14,5 +14,6 @@ Static site for teacher.douglasryanfavero.com, hosted on Cloudflare Pages (no bu
 - `/french/` – French class page · `/french/readings/mort-a-montparnasse/` – Max Lenoir, 8 episodes
 - `/assets/site.css` – shared styles
 - `/assets/reader.js` + `reader.css` – story reader engine. A new story is one HTML page that sets `window.STORY` (see the Italian and French pages) and loads these two files. Progress goes to the same Google Sheet as Table Seven, with the story name in the title column.
-- `/assets/player.js` – story audio (pause/continue, 1× / .75× / .5×) · `/assets/hub.js` – progress on the class-page cards
+- `/assets/player.js` – story audio (pause/continue, 1× / .75× / .5×) · `/assets/hub.js` – progress, the student's name and the Start / Continue button on the class pages
 - An episode can have `help:[…]` (one translation per paragraph) for a "Ver en español" button.
+- Lesson pages (`dialogues.js`): Learn → Words → dialogues → exercises. `#learn`, `#words` and `#1`, `#2`… open a step directly. When a shared file in `/assets/` changes, raise its `?v=` on every page.

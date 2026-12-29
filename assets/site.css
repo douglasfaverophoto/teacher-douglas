@@ -27,7 +27,7 @@ header{display:flex;flex-direction:column;gap:10px}
 .crumbs{font-family:var(--mono);font-size:14px}
 .crumbs a{color:var(--muted);text-decoration:none}
 .cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.card{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;background:var(--slip);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;text-decoration:none;color:inherit}
+.card{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;background:var(--slip);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit}
 a.card:hover{border-color:var(--wine)}
 .card b{font-size:18px}
 .card small{grid-column:1;color:var(--muted);font-size:15px}
@@ -43,4 +43,55 @@ footer{font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);paddi
 .card .tag.done{background:#e1efe5;color:#2f6b45}
 @media (prefers-color-scheme: dark){.card .tag.done{background:#1b3326;color:#7cc796}}
 .card .tag.going{background:transparent;border:1px solid var(--wine)}
-.more{font-size:15px;color:var(--muted);background:var(--slip);border:1px dashed var(--rule);border-radius:6px;padding:12px 16px}
+.more{font-size:15px;color:var(--muted);background:var(--slip);border:1px dashed var(--rule);border-radius:10px;padding:12px 16px}
+
+/* Restaurant English: Start / Continue button, then numbered units that open one at a time */
+.resume{display:flex;flex-direction:column;gap:12px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--wine);color:var(--slip);text-decoration:none;border-radius:14px;padding:16px 20px;transition:filter .15s}
+.go:hover{filter:brightness(1.08)}
+.go small{display:block;font-size:14px;opacity:.85}
+.go b{display:block;font-size:21px;line-height:1.25}
+.go i{font-style:normal;font-size:24px}
+.hi{font-size:16px}
+#who button{font:inherit;cursor:pointer}
+.hi button{background:none;border:0;padding:6px;color:var(--muted);text-decoration:underline;font-size:14px!important}
+#who form{display:flex;flex-direction:column;gap:8px}
+#who label{font-weight:700}
+#who label span,#who small{font-weight:400;color:var(--muted)}
+#who small{font-size:14px}
+#who form div{display:flex;gap:8px}
+#who input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--slip);color:var(--ink)}
+#who form button{background:transparent;border:1px solid var(--wine);color:var(--wine);border-radius:10px;padding:10px 18px;font-weight:700}
+.units{display:flex;flex-direction:column;gap:10px}
+.unit{background:var(--slip);border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-margin-top:12px}
+.unit summary{display:grid;grid-template-columns:40px 1fr auto 12px;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.unit summary::-webkit-details-marker{display:none}
+.unit summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.unit[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.unit summary:hover .ut b{color:var(--wine)}
+.unit summary:focus-visible,.lesson:focus-visible,.go:focus-visible,#who button:focus-visible{outline:3px solid var(--wine);outline-offset:-3px}
+.go:focus-visible{outline-offset:3px}
+.un{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--wine-soft);color:var(--wine);font-weight:700;font-size:18px}
+.un svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.ut b{display:block;font-size:18px;line-height:1.3}
+.ut small{display:block;color:var(--muted);font-size:15px;line-height:1.35}
+.um{text-align:right;font-size:14px;color:var(--muted);white-space:nowrap;line-height:1.35}
+.um .lv{display:block;font-size:13px}
+.unit.ok .count{color:var(--ok,#2f6b45);font-weight:700}
+.unote{font-size:15px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--rule)}
+.lessons{list-style:none;margin:0;padding:0 8px 8px}
+.lesson{display:grid;grid-template-columns:32px 1fr auto auto;gap:12px;align-items:center;padding:11px 8px;border-radius:10px;text-decoration:none;color:inherit}
+.lessons li+li .lesson{border-top:1px solid var(--rule);border-top-left-radius:0;border-top-right-radius:0}
+.lesson:hover b{color:var(--wine)}
+.lesson b{display:block;font-size:17px;line-height:1.3}
+.lesson small{display:block;color:var(--muted);font-size:14.5px;line-height:1.35}
+.lesson .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);color:var(--muted);font-size:15px;font-weight:700}
+.lesson .st{font-size:14px;color:var(--muted);white-space:nowrap}
+.lesson .lvl{margin:0;border:0;padding:0;font-family:var(--body);font-size:13px;color:var(--muted);letter-spacing:0;font-weight:400}
+.lesson.now .dot{background:var(--wine);border-color:var(--wine);color:var(--slip)}
+.lesson.ok .dot{background:#e1efe5;border-color:transparent;color:#2f6b45}
+@media (prefers-color-scheme: dark){.lesson.ok .dot{background:#1b3326;color:#7cc796}.unit.ok .count{color:#7cc796}}
+@media (prefers-reduced-motion:reduce){.go,.unit summary::after{transition:none}}
+.units,.unote{max-width:none}
+section:has(>.units)>h2{font-family:var(--body);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.crumbs{font-family:var(--body);font-size:15px}

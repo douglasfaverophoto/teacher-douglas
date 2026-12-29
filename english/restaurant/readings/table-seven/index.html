@@ -41,11 +41,11 @@ header{display:flex;flex-direction:column;gap:4px;padding-top:8px}
 h1{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(44px,13vw,64px);line-height:1;margin:0;text-wrap:balance}
 h1 span{color:var(--wine)}
 .sub{margin:0;color:var(--muted)}
-.howto{background:var(--slip);border:1px dashed var(--rule);border-radius:6px;padding:14px 16px;font-size:15px;margin:0}
+.howto{background:var(--slip);border:1px dashed var(--rule);border-radius:10px;padding:14px 16px;font-size:15px;margin:0}
 /* ticket list */
 .tickets{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
 .ticket{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;
-  background:var(--slip);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+  background:var(--slip);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
 .ticket .num{font-family:var(--display);font-style:italic;font-weight:800;font-size:34px;line-height:1;color:var(--wine);text-align:center}
 .ticket .t{font-weight:700;min-width:0}
 .ticket .s{display:block;font-size:14px;color:var(--muted);font-weight:400}
@@ -57,7 +57,7 @@ h1 span{color:var(--wine)}
 .ticket[disabled] .num{color:var(--muted)}
 /* episode */
 .back{align-self:flex-start;background:none;border:0;padding:4px 0;font-family:var(--mono);font-size:14px;color:var(--muted)}
-.slip{background:var(--slip);border:1px solid var(--rule);border-radius:6px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
+.slip{background:var(--slip);border:1px solid var(--rule);border-radius:10px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
 .sliphead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px dashed var(--rule);padding-bottom:10px}
 h2{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
 .story p{margin:0 0 .7em;max-width:65ch}
@@ -84,7 +84,7 @@ h2{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;l
 .q:first-of-type{border-top:0;padding-top:0}
 .q p{margin:0;font-weight:700}
 .opts{display:flex;flex-direction:column;gap:6px}
-.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:16px}
+.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:16px}
 .opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no);text-decoration:line-through}
 .opt[disabled]{cursor:default}
@@ -94,15 +94,15 @@ h2{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;l
 .extra p{margin:0}
 .gram p{margin:0 0 4px}.gram .gt{font-weight:700;color:var(--wine)}.gram b{color:var(--wine)}
 .dialog{font-family:var(--mono);font-size:15px;line-height:1.6}
-.unlock{border:2px solid var(--wine);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--wine-soft)}
+.unlock{border:2px solid var(--wine);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--wine-soft)}
 .unlock h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:26px;margin:0;color:var(--wine)}
 .unlock p{margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.primary{background:var(--wine);color:var(--slip);border:0;border-radius:6px;padding:12px 18px;font-weight:700}
-.secondary{background:transparent;border:1px solid var(--wine);color:var(--wine);border-radius:6px;padding:12px 18px;font-weight:700}
-.namecard{display:flex;flex-direction:column;gap:8px;background:var(--wine-soft);border:1px solid var(--wine);border-radius:6px;padding:14px 16px}
+.primary{background:var(--wine);color:var(--slip);border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.secondary{background:transparent;border:1px solid var(--wine);color:var(--wine);border-radius:10px;padding:12px 18px;font-weight:700}
+.namecard{display:flex;flex-direction:column;gap:8px;background:var(--wine-soft);border:1px solid var(--wine);border-radius:10px;padding:14px 16px}
 .namecard .row{display:flex;gap:8px}
-.namecard input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--slip);color:var(--ink)}
+.namecard input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--slip);color:var(--ink)}
 .namecard small{color:var(--muted);font-size:13px}
 .hello{margin:0;font-size:16px}
 .link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:13px;margin-left:6px}
@@ -318,7 +318,7 @@ function home(){
   }).join("");
   list += COMING.map((c,k)=>`<li><button class="ticket" disabled><span class="num">${EP.length+k+1}</span><span class="t">Coming soon<span class="s">${c}</span></span><span class="state lock">Pronto</span></button></li>`).join("");
   app.innerHTML = `
-  <header><span class="mono">La Luna · Oaxaca</span><h1>Table <span>Seven</span></h1>
+  <header><nav><a href="/english/restaurant/#stories" style="color:var(--muted);text-decoration:none;font-size:15px;display:inline-block;padding:6px 0">← Restaurant English</a></nav><span class="mono">La Luna · Oaxaca</span><h1>Table <span>Seven</span></h1>
   <p class="sub">An English mystery for waiters.</p></header>
   <p class="howto"><b>Cómo funciona:</b> Lee el episodio. Contesta las 4 preguntas. Cuando todas están correctas, se abre el siguiente episodio.</p>
   ${getName()?`<p class="hello">Hello, <b>${esc(getName())}</b>! <button id="chname" class="link">Cambiar nombre</button></p>`:
@@ -326,7 +326,7 @@ function home(){
    <div class="row"><input id="studentname" autocomplete="name" placeholder="Name / Nombre" required maxlength="40"><button class="primary" type="submit">OK</button></div>
    <small>Teacher Douglas ve tu nombre y tu progreso. / Teacher Douglas can see your name and progress.</small></form>`}
   <ul class="tickets">${list}</ul>
-  <footer><a href="/english/restaurant/" style="color:inherit">Teacher Douglas · Restaurant English</a><button id="reset">Empezar de nuevo</button></footer>`;
+  <footer><a href="/english/restaurant/#stories" style="color:inherit">Teacher Douglas · Restaurant English</a><button id="reset">Empezar de nuevo</button></footer>`;
   app.querySelectorAll(".ticket[data-i]").forEach(b=>b.onclick=()=>episode(+b.dataset.i));
   const nf=document.getElementById("nameform");
   if(nf) nf.onsubmit=ev=>{ev.preventDefault();const v=document.getElementById("studentname").value.trim();if(v){setName(v);home();restore()}};

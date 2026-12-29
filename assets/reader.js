@@ -69,7 +69,7 @@ function home(){
   }).join("");
   list+=COMING.map((c,k)=>`<li><button class="ticket" disabled><span class="num">${EP.length+k+1}</span><span class="t">${UI.soon}<span class="s">${c}</span></span><span class="state lock">${UI.soonTag}</span></button></li>`).join("");
   app.innerHTML=`
-  <header><span class="mono">${S.kicker}</span><h1>${S.title}</h1><p class="sub">${S.sub}</p></header>
+  <header><nav class="crumbs"><a href="${S.back.href}">← ${S.back.label.split(" · ").pop()}</a></nav><span class="mono">${S.kicker}</span><h1>${S.title}</h1><p class="sub">${S.sub}</p></header>
   <p class="howto">${UI.howto}</p>
   ${getName()?`<p class="hello">${UI.hello}, <b>${esc(getName())}</b>! <button id="chname" class="link">${UI.change}</button></p>`:
   `<form class="namecard" id="nameform"><label for="studentname"><b>${UI.name}</b></label>

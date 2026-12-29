@@ -10,7 +10,7 @@
 .order{margin:0;font-weight:700}
 .bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .bar{position:relative;display:grid;grid-template-columns:auto 1fr 22px;gap:4px 12px;align-items:center;
-  padding:12px 12px 12px 14px;border-radius:8px;border:2px solid transparent;border-left-width:8px;
+  padding:12px 12px 12px 14px;border-radius:10px;border:2px solid transparent;border-left-width:8px;
   cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .bar.w{background:var(--wa-soft);border-left-color:var(--wa)}
 .bar.g{background:var(--gu-soft);border-left-color:var(--gu)}
@@ -34,7 +34,7 @@
 
 /* Previous / next between dialogues */
 .dnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
-.dn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;
+.dn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;
   background:var(--slip);color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.25}
 .dn small{font-weight:400;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dn.p{text-align:left;align-items:flex-start}
@@ -48,18 +48,18 @@
 /* Vocabulary lists (lesson pages) */
 .vocabset{display:flex;flex-direction:column;gap:8px}
 .vocabset .vh{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;font-style:normal;font-weight:700}
-.vgroup{background:var(--slip);border:1px solid var(--rule);border-radius:6px;padding:0 14px}
+.vgroup{background:var(--slip);border:1px solid var(--rule);border-radius:10px;padding:0 14px}
 .vgroup summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:inside}
 .vgroup[open] summary{border-bottom:1px dashed var(--rule);margin-bottom:8px}
 .words{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.word{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.35}
+.word{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.35}
 .word:hover{border-color:var(--ink)}
 .word b::after{content:" 🔊";font-size:12px;opacity:.55}
 .word .es{color:var(--muted);font-size:14px}
 .word i{font-size:14px;color:var(--ink);opacity:.85}
 .vocabset.gram .vgroup{border-left:4px solid var(--wine)}
 .vocabset.gram .word{background:var(--slip)}
-.qimg{margin:0;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.qimg{margin:0;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
 .qimg svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;color:var(--ink)}
 .qimg .lb{font:700 11px var(--body);fill:currentColor}
 .qimg .sm{font:400 10px var(--body);fill:currentColor;opacity:.8}
@@ -77,7 +77,7 @@
 .hear{display:flex;flex-wrap:wrap;gap:8px}
 .hear .listen{min-height:40px}
 .typed{display:flex;gap:8px}
-.typed input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.typed input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
 .typed input:focus-visible{outline:3px solid var(--wine);outline-offset:1px}
 .typed .secondary{padding:10px 16px}
 .typed .secondary:disabled{opacity:.45;cursor:default}
@@ -97,3 +97,38 @@
 .clock path{stroke-linecap:round;fill:none}
 .clock .hh{stroke:var(--wine);stroke-width:5}
 .clock .mh{stroke:var(--ink);stroke-width:3}
+
+/* Lesson page: one Start / Continue button, then the steps in groups */
+a.primary,a.secondary{text-decoration:none;display:inline-block}
+.now-box{display:flex;flex-direction:column;gap:10px}
+.primary.go{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:14px;padding:14px 20px;font-size:18px}
+.primary.go:hover{filter:brightness(1.08)}
+.primary.go small{display:block;font-weight:400;font-size:15px;opacity:.88}
+.primary.go i{font-style:normal;font-size:24px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.alldone{margin:0;font-weight:700;color:var(--ok)}
+.meter{height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.step{display:flex;flex-direction:column;gap:8px}
+.sh{font-family:var(--body);font-style:normal;font-weight:700;font-size:17px;margin:6px 0 0}
+.step .tickets{gap:0;background:var(--slip);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.step .ticket{border:0;border-radius:0;background:transparent;grid-template-columns:34px 1fr auto;padding:12px 16px}
+.step li+li .ticket{border-top:1px solid var(--rule)}
+.step .ticket:hover .t{color:var(--wine)}
+.step .ticket:focus-visible{outline-offset:-3px}
+.step .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);font-family:var(--body);font-style:normal;font-weight:700;font-size:15px;color:var(--muted)}
+.step .now .num{background:var(--wine);border-color:var(--wine);color:var(--slip)}
+.step .num.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.step .state,.step .state.open,.step .state.done{background:none;padding:0;font-family:var(--body);font-size:14px;text-transform:none;letter-spacing:0;color:var(--muted)}
+.step .now .state.open{color:var(--wine);font-weight:700}
+.how{font-size:15px;color:var(--muted)}
+.how summary{cursor:pointer;padding:6px 0}
+.how p{margin:6px 0 0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topline .back{align-self:auto;font-family:var(--body);font-size:15px;min-height:40px}
+.arrows{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.arrow{width:40px;height:40px;display:grid;place-items:center;text-decoration:none;font-size:24px;line-height:1;border-radius:50%}
+.arrow:hover{background:var(--wine-soft)}
+.arrow.off{visibility:hidden}
+.dn.all{font-family:var(--body)}
+.vocabset+.vocabset{margin-top:10px}

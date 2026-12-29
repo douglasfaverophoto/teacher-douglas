@@ -76,7 +76,7 @@ function menu(){
   const tot=B.endings.length;
   const radio=(name,val,label,es)=>`<label class="pick"><input type="radio" name="${name}" value="${val}"${prefs[name]===val?" checked":""}><span><b>${label}</b><small>${es}</small></span></label>`;
   app.innerHTML=`
-  <header><span class="mono">${B.kicker}</span><h1>${B.title}</h1><p class="sub">${B.sub}</p></header>
+  <header><nav class="crumbs"><a href="${B.back.href}">← ${B.back.label.split(" · ").pop()}</a></nav><span class="mono">${B.kicker}</span><h1>${B.title}</h1><p class="sub">${B.sub}</p></header>
   <p class="howto">${UI.howto}</p>
   ${getName()?`<p class="hello">${UI.hello}, <b>${esc(getName())}</b>! <button id="chname" class="link">${UI.change}</button></p>`:
   `<form class="namecard" id="nameform"><label for="studentname"><b>${UI.name}</b></label>
